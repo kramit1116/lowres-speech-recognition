@@ -14,3 +14,9 @@
 ## Zero-shot kernel first run failed (2026-12-15)
 - Kernel lowres-asr-zeroshot (job -8) finished, but `zero_shot_candidates.json` has an error for all four languages: `OSError 30 Read-only file system` under `/tmp/hf/datasets` while `load_dataset` was preparing the data. No WER number exists yet. The cache now goes to `/kaggle/temp` (then `/dev/shm`, then `/tmp`) and the chosen directory is written to the result as `scratch`. Resubmitted.
 - docs/language-choice.md stays provisional until a result with numbers is in.
+
+## 2026-12-15 zero-shot kernel, second failure and third submission
+- Run two (job -12, collected via -13): every language failed with `No space left on device` in `/dev/shm`: `load_dataset(config)` downloaded
+  the train splits too (hundreds of hours). The kernel now streams the test split only (two passes: metadata columns for the counts,
+  then audio of the 300 sampled utterances). Test: the streaming path gives the same answer as the in-memory path.
+- Resubmitted via job -14. Next: collect it, save `results/zero_shot_candidates.json`, finalise `docs/language-choice.md`.
