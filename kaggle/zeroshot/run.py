@@ -1,0 +1,126 @@
+"""Kaggle kernel (GPU): zero-shot Whisper on the RESPIN test split of the candidate languages.
+
+For each language a fixed random sample of test utterances is transcribed with the Hindi language
+token (Whisper has no token for Bhojpuri, Magahi or Maithili). WER and CER come with
+speaker-clustered intervals, raw and normalised. Speakers, dialects and genders are counted over
+the whole test split. Output: /kaggle/working/zero_shot_candidates.json. Scoring uses the
+repository's own `lowres_asr` package.
+"""
+
+from __future__ import annotations
+
+import glob
+import json
+import random
+import subprocess
+import sys
+import time
+from collections import Counter
+from collections.abc import Callable, Sequence
+from pathlib import Path
+from typing import Any
+
+DATASET = "rimrafadii/respin-iisc"  # a Hub mirror of IISc RESPIN-S1.0 (CC BY 4.0 per its card)
+LANGS = {"bh": "Bhojpuri", "mg": "Magahi", "mt": "Maithili", "hi": "Hindi (reference)"}
+SAMPLE = 300
+MODEL = "openai/whisper-small"
+
+
+def score(refs: Sequence[str], hyps: Sequence[str], speakers: Sequence[str]) -> dict[str, Any]:
+    """Raw and normalised WER/CER, each with a speaker-clustered 95 % interval."""
+    from lowres_asr import metrics, normalize
+
+    out: dict[str, Any] = {"n_utterances": len(refs), "n_speakers": len(set(speakers))}
+    for tag, fix in (("raw", lambda s: " ".join(s.split())), ("normalised", normalize.normalize)):
+        r, h = [fix(x) for x in refs], [fix(x) for x in hyps]
+        for unit, fn in (("wer", metrics.word_counts), ("cer", metrics.char_counts)):
+            counts = [fn(a, b) for a, b in zip(r, h, strict=True)]
+            iv = metrics.clustered_bootstrap(list(speakers), counts, n_boot=1000)
+            out[f"{unit}_{tag}"] = {
+                "point": round(iv.point, 4),
+                "low": round(iv.low, 4),
+                "high": round(iv.high, 4),
+            }
+    return out
+
+
+def run_language(
+    code: str,
+    ds: Any,
+    transcribe: Callable[[list[Any]], list[str]],
+    sample: int = SAMPLE,
+    seed: int = 0,
+) -> dict[str, Any]:
+    meta = ds.remove_columns(
+        [
+            c
+            for c in ds.column_names
+            if c not in ("speaker_id", "dialect", "gender", "age_group", "domain", "duration")
+        ]
+    )
+    stats = {
+        "test_utterances": len(ds),
+        "test_speakers": len(set(meta["speaker_id"])),
+        "dialects": dict(Counter(meta["dialect"])),
+        "gender": dict(Counter(meta["gender"])),
+        "hours": round(sum(meta["duration"]) / 3600, 2)
+        if "duration" in meta.column_names
+        else None,
+    }
+    idx = sorted(random.Random(seed).sample(range(len(ds)), min(sample, len(ds))))
+    rows = ds.select(idx)
+    hyps = []
+    for s in range(0, len(rows), 16):
+        hyps += transcribe([a["array"] for a in rows[s : s + 16]["audio"]])
+    refs = [t for t in rows["text"]]
+    res = score(refs, hyps, [str(x) for x in rows["speaker_id"]])
+    res["examples"] = [{"ref": r, "hyp": h} for r, h in list(zip(refs, hyps, strict=True))[:8]]
+    return {"language": LANGS.get(code, code), "split_stats": stats, **res}
+
+
+def main() -> int:
+    bundle = glob.glob("/kaggle/input/**/repo.bundle", recursive=True)[0]
+    subprocess.run(["git", "clone", "-q", bundle, "/kaggle/working/src"], check=True)
+    subprocess.run(
+        [sys.executable, "-m", "pip", "install", "-q", "-e", "/kaggle/working/src"], check=True
+    )
+    import torch
+    from datasets import Audio, load_dataset
+    from transformers import WhisperForConditionalGeneration, WhisperProcessor
+
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    proc = WhisperProcessor.from_pretrained(MODEL)
+    model = WhisperForConditionalGeneration.from_pretrained(MODEL).to(dev).eval()
+
+    def transcribe(arrays: list[Any]) -> list[str]:
+        feats = proc(arrays, sampling_rate=16000, return_tensors="pt").input_features.to(dev)
+        with torch.no_grad():
+            ids = model.generate(feats, language="hi", task="transcribe", max_new_tokens=200)
+        return list(proc.batch_decode(ids, skip_special_tokens=True))
+
+    results: dict[str, Any] = {
+        "date": time.strftime("%Y-%m-%d"),
+        "model": MODEL,
+        "dataset": DATASET,
+        "sample": SAMPLE,
+        "device": dev,
+        "language_token": "hi",
+        "languages": {},
+    }
+    for code in LANGS:
+        try:
+            ds = load_dataset(DATASET, code, split="test").cast_column(
+                "audio", Audio(sampling_rate=16000)
+            )
+            results["languages"][code] = run_language(code, ds, transcribe)
+        except Exception as e:  # noqa: BLE001  one failing language must not lose the others
+            results["languages"][code] = {"error": repr(e)[:500]}
+        Path("/kaggle/working/zero_shot_candidates.json").write_text(
+            json.dumps(results, indent=1, ensure_ascii=False)
+        )
+        print(code, str(results["languages"][code])[:300], flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -33,3 +33,7 @@ mypy_path = "kaggle/survey"
 testpaths = ["tests"]
 pythonpath = ["kaggle/survey"]
 addopts = "-q"
+
+[[tool.mypy.overrides]]
+module = ["datasets", "datasets.*", "transformers", "transformers.*", "torch", "torch.*"]
+ignore_missing_imports = true
