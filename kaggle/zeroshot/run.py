@@ -81,9 +81,9 @@ def run_language(
 def main() -> int:
     import os
 
-    for k, v in (("HF_HOME", "/kaggle/working/hf"), ("HF_DATASETS_CACHE", "/kaggle/working/hf/datasets")):
+    for k, v in (("HF_HOME", "/tmp/hf"), ("HF_DATASETS_CACHE", "/tmp/hf/datasets")):
         os.environ[k] = v  # the default cache path can be read-only in a script kernel
-    os.makedirs("/kaggle/working/hf", exist_ok=True)
+    os.makedirs("/tmp/hf", exist_ok=True)  # not in /kaggle/working: the cache would fill the kernel output and crowd out the result
     os.chdir("/kaggle/working")
     bundle = glob.glob("/kaggle/input/**/repo.bundle", recursive=True)[0]
     subprocess.run(["git", "clone", "-q", bundle, "/kaggle/working/src"], check=True)
