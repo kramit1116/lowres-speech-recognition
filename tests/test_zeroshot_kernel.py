@@ -54,3 +54,22 @@ def test_the_sample_has_the_requested_size_and_is_the_same_each_time() -> None:
     zs.run_language("mg", ds, transcribe, sample=7, seed=3)
     zs.run_language("mg", ds, transcribe, sample=7, seed=3)
     assert runs == [7, 7]
+
+
+def test_streaming_path_gives_the_same_answer_as_the_in_memory_path() -> None:
+    ds = fake_ds()
+
+    def transcribe(arrs: list[Any]) -> list[str]:
+        return ["नमस्ते दुनिया 0"] * len(arrs)
+
+    a = zs.run_language("bh", ds, transcribe, sample=10)
+    n_seen = {"passes": 0}
+
+    def load_stream() -> Any:
+        n_seen["passes"] += 1
+        return ds.to_iterable_dataset()
+
+    b = zs.run_language_streaming("bh", load_stream, transcribe, sample=10)
+    assert n_seen["passes"] == 2
+    assert a["split_stats"] == b["split_stats"]
+    assert a["wer_raw"] == b["wer_raw"] and a["n_utterances"] == b["n_utterances"] == 10

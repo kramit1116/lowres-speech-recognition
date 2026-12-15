@@ -44,6 +44,39 @@ def score(refs: Sequence[str], hyps: Sequence[str], speakers: Sequence[str]) -> 
     return out
 
 
+META = ("speaker_id", "dialect", "gender", "age_group", "domain", "duration")
+
+
+def split_stats(meta: dict[str, list[Any]], n: int) -> dict[str, Any]:
+    return {
+        "test_utterances": n,
+        "test_speakers": len(set(meta["speaker_id"])),
+        "dialects": dict(Counter(meta["dialect"])),
+        "gender": dict(Counter(meta["gender"])),
+        "hours": round(sum(meta["duration"]) / 3600, 2) if "duration" in meta else None,
+    }
+
+
+def sample_indices(n: int, sample: int = SAMPLE, seed: int = 0) -> list[int]:
+    return sorted(random.Random(seed).sample(range(n), min(sample, n)))
+
+
+def evaluate(
+    code: str,
+    stats: dict[str, Any],
+    arrays: list[Any],
+    refs: list[str],
+    speakers: list[str],
+    transcribe: Callable[[list[Any]], list[str]],
+) -> dict[str, Any]:
+    hyps: list[str] = []
+    for s in range(0, len(arrays), 16):
+        hyps += transcribe(arrays[s : s + 16])
+    res = score(refs, hyps, speakers)
+    res["examples"] = [{"ref": r, "hyp": h} for r, h in list(zip(refs, hyps, strict=True))[:8]]
+    return {"language": LANGS.get(code, code), "split_stats": stats, **res}
+
+
 def run_language(
     code: str,
     ds: Any,
@@ -51,31 +84,42 @@ def run_language(
     sample: int = SAMPLE,
     seed: int = 0,
 ) -> dict[str, Any]:
-    meta = ds.remove_columns(
-        [
-            c
-            for c in ds.column_names
-            if c not in ("speaker_id", "dialect", "gender", "age_group", "domain", "duration")
-        ]
+    """`ds` is an in-memory dataset with the whole test split (used by the tests)."""
+    meta = ds.remove_columns([c for c in ds.column_names if c not in META])
+    stats = split_stats({c: meta[c] for c in meta.column_names}, len(ds))
+    rows = ds.select(sample_indices(len(ds), sample, seed))
+    arrays = [a["array"] for a in rows["audio"]]
+    return evaluate(
+        code, stats, arrays, list(rows["text"]), [str(x) for x in rows["speaker_id"]], transcribe
     )
-    stats = {
-        "test_utterances": len(ds),
-        "test_speakers": len(set(meta["speaker_id"])),
-        "dialects": dict(Counter(meta["dialect"])),
-        "gender": dict(Counter(meta["gender"])),
-        "hours": round(sum(meta["duration"]) / 3600, 2)
-        if "duration" in meta.column_names
-        else None,
-    }
-    idx = sorted(random.Random(seed).sample(range(len(ds)), min(sample, len(ds))))
-    rows = ds.select(idx)
-    hyps = []
-    for s in range(0, len(rows), 16):
-        hyps += transcribe([a["array"] for a in rows[s : s + 16]["audio"]])
-    refs = [t for t in rows["text"]]
-    res = score(refs, hyps, [str(x) for x in rows["speaker_id"]])
-    res["examples"] = [{"ref": r, "hyp": h} for r, h in list(zip(refs, hyps, strict=True))[:8]]
-    return {"language": LANGS.get(code, code), "split_stats": stats, **res}
+
+
+def run_language_streaming(
+    code: str,
+    load_stream: Callable[[], Any],
+    transcribe: Callable[[list[Any]], list[str]],
+    sample: int = SAMPLE,
+) -> dict[str, Any]:
+    """Only the test shards are downloaded (the train splits are hundreds of hours and filled the
+    kernel's disk in the second run). Pass 1 reads the metadata columns for the counts, pass 2
+    keeps the audio of the sampled utterances only."""
+    meta_stream = load_stream()
+    cols = [c for c in META if c in (meta_stream.column_names or META)]
+    meta: dict[str, list[Any]] = {c: [] for c in cols}
+    for ex in meta_stream.select_columns(cols):
+        for c in cols:
+            meta[c].append(ex[c])
+    n = len(meta["speaker_id"])
+    keep = set(sample_indices(n, sample))
+    arrays: list[Any] = []
+    refs: list[str] = []
+    speakers: list[str] = []
+    for i, ex in enumerate(load_stream()):
+        if i in keep:
+            arrays.append(ex["audio"]["array"])
+            refs.append(ex["text"])
+            speakers.append(str(ex["speaker_id"]))
+    return evaluate(code, split_stats(meta, n), arrays, refs, speakers, transcribe)
 
 
 def _writable(d: str) -> bool:
@@ -132,10 +176,13 @@ def main() -> int:
     }
     for code in LANGS:
         try:
-            ds = load_dataset(DATASET, code, split="test").cast_column(
-                "audio", Audio(sampling_rate=16000)
-            )
-            results["languages"][code] = run_language(code, ds, transcribe)
+
+            def load_stream(code: str = code) -> Any:
+                return load_dataset(DATASET, code, split="test", streaming=True).cast_column(
+                    "audio", Audio(sampling_rate=16000)
+                )
+
+            results["languages"][code] = run_language_streaming(code, load_stream, transcribe)
         except Exception as e:  # noqa: BLE001  one failing language must not lose the others
             import traceback
 
