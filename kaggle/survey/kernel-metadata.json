@@ -1,0 +1,10 @@
+{
+  "id": "REPLACE_WITH_KAGGLE_USERNAME/lowres-asr-survey",
+  "title": "lowres asr survey",
+  "code_file": "survey.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_internet": "true"
+}

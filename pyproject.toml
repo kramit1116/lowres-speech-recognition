@@ -26,8 +26,10 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 [tool.mypy]
 strict = true
 python_version = "3.12"
-files = ["src", "tests"]
+files = ["src", "tests", "kaggle"]
+mypy_path = "kaggle/survey"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["kaggle/survey"]
 addopts = "-q"
