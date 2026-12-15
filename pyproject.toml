@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "lowres-asr"
 version = "0.1.0"
 description = "Speech recognition for a low-resource Indian language: data, LoRA fine-tuning, evaluation, CPU inference"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = { text = "MIT" }
 dependencies = ["numpy>=1.26"]
 
@@ -18,14 +18,14 @@ where = ["src"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py311"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
 
 [tool.mypy]
 strict = true
-python_version = "3.11"
+python_version = "3.12"
 files = ["src", "tests"]
 
 [tool.pytest.ini_options]
