@@ -78,12 +78,28 @@ def run_language(
     return {"language": LANGS.get(code, code), "split_stats": stats, **res}
 
 
+def _writable(d: str) -> bool:
+    import os
+    import tempfile
+
+    try:
+        if not os.path.isdir(d):
+            return False
+        with tempfile.NamedTemporaryFile(dir=d):
+            return True
+    except OSError:
+        return False
+
+
 def main() -> int:
     import os
 
-    for k, v in (("HF_HOME", "/tmp/hf"), ("HF_DATASETS_CACHE", "/tmp/hf/datasets")):
-        os.environ[k] = v  # the default cache path can be read-only in a script kernel
-    os.makedirs("/tmp/hf", exist_ok=True)  # not in /kaggle/working: the cache would fill the kernel output and crowd out the result
+    # Writable scratch space outside the kernel output. /tmp was read-only in the first run
+    # (OSError 30 on every language) and /kaggle/working would fill the output with the cache.
+    scratch = next((d for d in ("/kaggle/temp", "/dev/shm", "/tmp") if _writable(d)), "/tmp")
+    for k, v in (("HF_HOME", f"{scratch}/hf"), ("HF_DATASETS_CACHE", f"{scratch}/hf/datasets")):
+        os.environ[k] = v
+    os.makedirs(f"{scratch}/hf", exist_ok=True)
     os.chdir("/kaggle/working")
     bundle = glob.glob("/kaggle/input/**/repo.bundle", recursive=True)[0]
     subprocess.run(["git", "clone", "-q", bundle, "/kaggle/working/src"], check=True)
@@ -111,6 +127,7 @@ def main() -> int:
         "sample": SAMPLE,
         "device": dev,
         "language_token": "hi",
+        "scratch": scratch,
         "languages": {},
     }
     for code in LANGS:
@@ -122,7 +139,10 @@ def main() -> int:
         except Exception as e:  # noqa: BLE001  one failing language must not lose the others
             import traceback
 
-            results["languages"][code] = {"error": repr(e)[:500], "trace": traceback.format_exc()[-1500:]}
+            results["languages"][code] = {
+                "error": repr(e)[:500],
+                "trace": traceback.format_exc()[-1500:],
+            }
         Path("/kaggle/working/zero_shot_candidates.json").write_text(
             json.dumps(results, indent=1, ensure_ascii=False)
         )
