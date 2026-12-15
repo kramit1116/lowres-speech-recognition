@@ -79,6 +79,12 @@ def run_language(
 
 
 def main() -> int:
+    import os
+
+    for k, v in (("HF_HOME", "/kaggle/working/hf"), ("HF_DATASETS_CACHE", "/kaggle/working/hf/datasets")):
+        os.environ[k] = v  # the default cache path can be read-only in a script kernel
+    os.makedirs("/kaggle/working/hf", exist_ok=True)
+    os.chdir("/kaggle/working")
     bundle = glob.glob("/kaggle/input/**/repo.bundle", recursive=True)[0]
     subprocess.run(["git", "clone", "-q", bundle, "/kaggle/working/src"], check=True)
     subprocess.run(
@@ -114,7 +120,9 @@ def main() -> int:
             )
             results["languages"][code] = run_language(code, ds, transcribe)
         except Exception as e:  # noqa: BLE001  one failing language must not lose the others
-            results["languages"][code] = {"error": repr(e)[:500]}
+            import traceback
+
+            results["languages"][code] = {"error": repr(e)[:500], "trace": traceback.format_exc()[-1500:]}
         Path("/kaggle/working/zero_shot_candidates.json").write_text(
             json.dumps(results, indent=1, ensure_ascii=False)
         )
