@@ -1,0 +1,2231 @@
+{
+ "date": "2026-12-15",
+ "search": {
+  "respin": [
+   {
+    "id": "ksingla025/iisc-respin-bengali-test",
+    "gated": false,
+    "downloads": 16,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "maddi99/respin_bengali_combined_asr",
+    "gated": false,
+    "downloads": 39,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "rimrafadii/respin-iisc",
+    "gated": false,
+    "downloads": 32626,
+    "licence_tags": [
+     "license:cc-by-4.0"
+    ],
+    "language_tags": [
+     "language:bho",
+     "language:ben",
+     "language:hne",
+     "language:hin",
+     "language:kan",
+     "language:mag",
+     "language:mai",
+     "language:mar",
+     "language:tel"
+    ],
+    "task_tags": [
+     "task_categories:automatic-speech-recognition"
+    ]
+   },
+   {
+    "id": "sulabhkatiyar/tinyasr-respin",
+    "gated": "manual",
+    "downloads": 10091,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "respinosamena/Thirty-20B-Curated",
+    "gated": false,
+    "downloads": 256,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "salmankhanpm/RESPIN",
+    "gated": false,
+    "downloads": 55,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   }
+  ],
+  "vaani": [
+   {
+    "id": "ragunath-ravi/vaani-tamil-transcribed",
+    "gated": false,
+    "downloads": 1275,
+    "licence_tags": [
+     "license:cc-by-4.0"
+    ],
+    "language_tags": [
+     "language:ta"
+    ],
+    "task_tags": [
+     "task_categories:automatic-speech-recognition",
+     "task_categories:text-to-speech"
+    ]
+   },
+   {
+    "id": "ARTPARK-IISc/Vaani",
+    "gated": "auto",
+    "downloads": 49446,
+    "licence_tags": [
+     "license:cc-by-4.0"
+    ],
+    "language_tags": [
+     "language:ne",
+     "language:as",
+     "language:ml",
+     "language:gu",
+     "language:or",
+     "language:en",
+     "language:ta",
+     "language:ur",
+     "language:te",
+     "language:kn",
+     "language:bn",
+     "language:hi"
+    ],
+    "task_tags": [
+     "task_categories:automatic-speech-recognition",
+     "task_categories:text-to-speech",
+     "task_categories:image-to-text",
+     "task_categories:text-to-image"
+    ]
+   },
+   {
+    "id": "adarshxs/vaani_iisc_dataset",
+    "gated": "manual",
+    "downloads": 16,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "ruchirsahni/Vaani_Gorakhpur_tran_hin_audio",
+    "gated": false,
+    "downloads": 15,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "ruchirsahni/Vaani_Nagaur_tran_hin_audio",
+    "gated": false,
+    "downloads": 16,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "ruchirsahni/Vaani_Jyotibha_tran_hin_audio",
+    "gated": false,
+    "downloads": 13,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "ruchirsahni/Vaani_Tehri_tran_hin_audio",
+    "gated": false,
+    "downloads": 13,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "ruchirsahni/Vaani_Dhule_tran_hin_audio",
+    "gated": false,
+    "downloads": 12,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "ruchirsahni/Vaani_Balrampur_tran_hin_audio",
+    "gated": false,
+    "downloads": 15,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "ruchirsahni/Vaani_Mysore_tran_kan_audio",
+    "gated": false,
+    "downloads": 15,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "ruchirsahni/Vaani_Dharwad_tran_kan_audio",
+    "gated": false,
+    "downloads": 13,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "ruchirsahni/Vaani_DakshinKannada_tran_kan_audio",
+    "gated": false,
+    "downloads": 11,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "ruchirsahni/Vaani_Nagpur_tran_hin_audio",
+    "gated": false,
+    "downloads": 18,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "ARTPARK-IISc/Vaani-transcription-part",
+    "gated": "auto",
+    "downloads": 6322,
+    "licence_tags": [
+     "license:cc-by-4.0"
+    ],
+    "language_tags": [
+     "language:hi",
+     "language:kn",
+     "language:te",
+     "language:bn",
+     "language:ta",
+     "language:gu"
+    ],
+    "task_tags": [
+     "task_categories:automatic-speech-recognition"
+    ]
+   },
+   {
+    "id": "ruchirsahni/Vaani_Gaya_tran_hin_audio",
+    "gated": false,
+    "downloads": 13,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "nikhatbegum/Vaani-dataset",
+    "gated": false,
+    "downloads": 7,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-andhrapradesh_anantpur-cleaned",
+    "gated": false,
+    "downloads": 9,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-andhrapradesh_chittoor-cleaned",
+    "gated": false,
+    "downloads": 10,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-andhrapradesh_guntur-cleaned",
+    "gated": false,
+    "downloads": 14,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-andhrapradesh_krishna-cleaned",
+    "gated": false,
+    "downloads": 10,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-andhrapradesh_srikakulam-cleaned",
+    "gated": false,
+    "downloads": 7,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-andhrapradesh_vishakapattanam-cleaned",
+    "gated": false,
+    "downloads": 9,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-arunachalpradesh_longding-cleaned",
+    "gated": false,
+    "downloads": 6,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-arunachalpradesh_papumpare-cleaned",
+    "gated": false,
+    "downloads": 5,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-assam_kamrupmetropolitan-cleaned",
+    "gated": false,
+    "downloads": 24,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-assam_sonitpur-cleaned",
+    "gated": false,
+    "downloads": 8,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-bihar_araria-cleaned",
+    "gated": false,
+    "downloads": 8,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-bihar_begusarai-cleaned",
+    "gated": false,
+    "downloads": 19,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-bihar_bhagalpur-cleaned",
+    "gated": false,
+    "downloads": 18,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-bihar_darbhanga-cleaned",
+    "gated": false,
+    "downloads": 24,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-bihar_eastchamparan-cleaned",
+    "gated": false,
+    "downloads": 11,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-bihar_gaya-cleaned",
+    "gated": false,
+    "downloads": 21,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-bihar_gopalganj-cleaned",
+    "gated": false,
+    "downloads": 13,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-bihar_jahanabad-cleaned",
+    "gated": false,
+    "downloads": 15,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-bihar_jamui-cleaned",
+    "gated": false,
+    "downloads": 11,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-bihar_kaimur-cleaned",
+    "gated": false,
+    "downloads": 6,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-bihar_katihar-cleaned",
+    "gated": false,
+    "downloads": 6,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-bihar_kishanganj-cleaned",
+    "gated": false,
+    "downloads": 12,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-bihar_lakhisarai-cleaned",
+    "gated": false,
+    "downloads": 14,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-bihar_madhepura-cleaned",
+    "gated": false,
+    "downloads": 25,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-bihar_muzaffarpur-cleaned",
+    "gated": false,
+    "downloads": 20,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-bihar_patna-cleaned",
+    "gated": false,
+    "downloads": 9,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-bihar_purnia-cleaned",
+    "gated": false,
+    "downloads": 7,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-bihar_saharsa-cleaned",
+    "gated": false,
+    "downloads": 15,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-bihar_samastipur-cleaned",
+    "gated": false,
+    "downloads": 22,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-bihar_saran-cleaned",
+    "gated": false,
+    "downloads": 24,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-bihar_sitamarhi-cleaned",
+    "gated": false,
+    "downloads": 17,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-bihar_supaul-cleaned",
+    "gated": false,
+    "downloads": 18,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-bihar_vaishali-cleaned",
+    "gated": false,
+    "downloads": 20,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abar-uwc/vaani-bihar_westchamparan-cleaned",
+    "gated": false,
+    "downloads": 7,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   }
+  ],
+  "bhojpuri": [
+   {
+    "id": "Harsit/xnli2.0_train_bhojpuri",
+    "gated": false,
+    "downloads": 22,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "Harsit/xnli2.0_bhojpuri",
+    "gated": false,
+    "downloads": 15,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "1rsh/speech-qa-bhojpuri-hi-karya",
+    "gated": false,
+    "downloads": 38,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "1rsh/translate-bhojpuri-hi-karya",
+    "gated": false,
+    "downloads": 40,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "ankur02/bhojpuri",
+    "gated": false,
+    "downloads": 75,
+    "licence_tags": [
+     "license:cc-by-4.0"
+    ],
+    "language_tags": [
+     "language:afr",
+     "language:amh",
+     "language:ara",
+     "language:asm",
+     "language:ast",
+     "language:azj",
+     "language:bel",
+     "language:ben",
+     "language:bos",
+     "language:cat",
+     "language:ceb",
+     "language:cmn",
+     "language:ces",
+     "language:cym",
+     "language:dan"
+    ],
+    "task_tags": [
+     "task_categories:automatic-speech-recognition"
+    ]
+   },
+   {
+    "id": "SatyamDev/alpaca_data_cleaned_bhojpuri",
+    "gated": false,
+    "downloads": 47,
+    "licence_tags": [],
+    "language_tags": [
+     "language:bh",
+     "language:hi"
+    ],
+    "task_tags": [
+     "task_categories:translation",
+     "task_categories:question-answering"
+    ]
+   },
+   {
+    "id": "saillab/alpaca_bhojpuri_taco",
+    "gated": false,
+    "downloads": 21,
+    "licence_tags": [],
+    "language_tags": [
+     "language:bho"
+    ],
+    "task_tags": []
+   },
+   {
+    "id": "KonthouKabiAI/bhojpuri-lr-v3",
+    "gated": false,
+    "downloads": 63,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "saillab/alpaca-bhojpuri-cleaned",
+    "gated": false,
+    "downloads": 21,
+    "licence_tags": [],
+    "language_tags": [
+     "language:bho"
+    ],
+    "task_tags": []
+   },
+   {
+    "id": "pksx01/alpaca_bhojpuri_instruction",
+    "gated": false,
+    "downloads": 30,
+    "licence_tags": [
+     "license:apache-2.0"
+    ],
+    "language_tags": [
+     "language:bh"
+    ],
+    "task_tags": []
+   },
+   {
+    "id": "nilayshenai/English-Bhojpuri_Translation_Dataset",
+    "gated": false,
+    "downloads": 31,
+    "licence_tags": [
+     "license:mit"
+    ],
+    "language_tags": [
+     "language:en",
+     "language:bh"
+    ],
+    "task_tags": [
+     "task_categories:translation"
+    ]
+   },
+   {
+    "id": "ai4bharat/Rural_Women_Bhojpuri",
+    "gated": false,
+    "downloads": 442,
+    "licence_tags": [
+     "license:cc-by-sa-4.0"
+    ],
+    "language_tags": [
+     "language:bho",
+     "language:hi"
+    ],
+    "task_tags": [
+     "task_categories:automatic-speech-recognition"
+    ]
+   },
+   {
+    "id": "ojhasatwik/bhojpuri_commentry_ipl",
+    "gated": false,
+    "downloads": 9,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "kumarmanishiiit/bhojpuri",
+    "gated": false,
+    "downloads": 140,
+    "licence_tags": [
+     "license:apache-2.0"
+    ],
+    "language_tags": [
+     "language:bh",
+     "language:hi"
+    ],
+    "task_tags": [
+     "task_categories:text-generation"
+    ]
+   },
+   {
+    "id": "kumarmanishiiit/bhojpuri_synthetic_dataset",
+    "gated": false,
+    "downloads": 14,
+    "licence_tags": [
+     "license:apache-2.0"
+    ],
+    "language_tags": [
+     "language:bh",
+     "language:hi"
+    ],
+    "task_tags": [
+     "task_categories:text-generation"
+    ]
+   },
+   {
+    "id": "harshbheem/kreol-bhojpuri-ratings",
+    "gated": false,
+    "downloads": 8,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abhiprd2000/Bhojpuri-Behavioral-Corpus-8K",
+    "gated": false,
+    "downloads": 49,
+    "licence_tags": [
+     "license:cc-by-sa-4.0"
+    ],
+    "language_tags": [
+     "language:bho"
+    ],
+    "task_tags": []
+   },
+   {
+    "id": "Devvrat024/Rural_Women_Bhojpuri",
+    "gated": false,
+    "downloads": 183,
+    "licence_tags": [
+     "license:cc-by-sa-4.0"
+    ],
+    "language_tags": [
+     "language:bho",
+     "language:hi"
+    ],
+    "task_tags": [
+     "task_categories:automatic-speech-recognition"
+    ]
+   },
+   {
+    "id": "Afuu-coder/asteria-bhojpuri-assamese-civic-qa",
+    "gated": false,
+    "downloads": 23,
+    "licence_tags": [
+     "license:cc-by-4.0"
+    ],
+    "language_tags": [
+     "language:bho",
+     "language:asm"
+    ],
+    "task_tags": []
+   },
+   {
+    "id": "sidddd625/adaption-digital-payments-and-banking-terms-and-topics-hindi-marathi-bhojpuri-maithili",
+    "gated": false,
+    "downloads": 24,
+    "licence_tags": [],
+    "language_tags": [
+     "language:en"
+    ],
+    "task_tags": []
+   },
+   {
+    "id": "Satyam810/BhojpuriCorpus",
+    "gated": false,
+    "downloads": 76,
+    "licence_tags": [
+     "license:other"
+    ],
+    "language_tags": [
+     "language:bho"
+    ],
+    "task_tags": [
+     "task_categories:text-generation"
+    ]
+   },
+   {
+    "id": "Asiya02/bhojpuri-safety-blindspot-evaluation",
+    "gated": false,
+    "downloads": 30,
+    "licence_tags": [
+     "license:mit"
+    ],
+    "language_tags": [],
+    "task_tags": [
+     "task_categories:text-generation"
+    ]
+   },
+   {
+    "id": "l1nk-0/bhojpuri-chhath-qa",
+    "gated": false,
+    "downloads": 57,
+    "licence_tags": [
+     "license:cc-by-4.0"
+    ],
+    "language_tags": [
+     "language:bho"
+    ],
+    "task_tags": [
+     "task_categories:question-answering",
+     "task_categories:text-generation"
+    ]
+   }
+  ],
+  "maithili": [
+   {
+    "id": "Maithili-Computational-Linguistics-Lab/maithili_poem",
+    "gated": "manual",
+    "downloads": 18,
+    "licence_tags": [
+     "license:mit"
+    ],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "Maithili-Computational-Linguistics-Lab/maithiliNewsData",
+    "gated": "manual",
+    "downloads": 36,
+    "licence_tags": [
+     "license:mit"
+    ],
+    "language_tags": [],
+    "task_tags": [
+     "task_categories:text-classification"
+    ]
+   },
+   {
+    "id": "saillab/alpaca_maithili_taco",
+    "gated": false,
+    "downloads": 17,
+    "licence_tags": [],
+    "language_tags": [
+     "language:mai"
+    ],
+    "task_tags": []
+   },
+   {
+    "id": "saillab/alpaca-maithili-cleaned",
+    "gated": false,
+    "downloads": 15,
+    "licence_tags": [],
+    "language_tags": [
+     "language:mai"
+    ],
+    "task_tags": []
+   },
+   {
+    "id": "DataoceanAI/India_Maithili_Speech_Recognition_Corpus",
+    "gated": false,
+    "downloads": 13,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "ankit0208/maithili_legal_dataset",
+    "gated": false,
+    "downloads": 11,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "ankit0208/maithili-forward-translation-dataset",
+    "gated": false,
+    "downloads": 18,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "syraxzzz/maithili_data",
+    "gated": false,
+    "downloads": 306,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "Bansal123/maithili-instruction-tuning",
+    "gated": false,
+    "downloads": 62,
+    "licence_tags": [
+     "license:mit"
+    ],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abhiprd2000/Maithili_Sentiment_8K",
+    "gated": false,
+    "downloads": 92,
+    "licence_tags": [
+     "license:apache-2.0"
+    ],
+    "language_tags": [
+     "language:mai",
+     "language:en",
+     "language:bh"
+    ],
+    "task_tags": [
+     "task_categories:text-classification"
+    ]
+   },
+   {
+    "id": "Firoj112/maithili_syspin_female_tts_22050",
+    "gated": false,
+    "downloads": 211,
+    "licence_tags": [
+     "license:cc-by-4.0"
+    ],
+    "language_tags": [
+     "language:mai"
+    ],
+    "task_tags": [
+     "task_categories:text-to-speech",
+     "task_categories:text-to-audio"
+    ]
+   },
+   {
+    "id": "Maitreyajayaraj/data_maithili_batch_1.json",
+    "gated": false,
+    "downloads": 10,
+    "licence_tags": [
+     "license:apache-2.0"
+    ],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "Maitreyajayaraj/data_maithili_batch_2.json",
+    "gated": false,
+    "downloads": 9,
+    "licence_tags": [
+     "license:apache-2.0"
+    ],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "Maitreyajayaraj/data_maithili_batch_3.json",
+    "gated": false,
+    "downloads": 12,
+    "licence_tags": [
+     "license:apache-2.0"
+    ],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "Maitreyajayaraj/data_maithili_batch_v1_01.json.1",
+    "gated": false,
+    "downloads": 12,
+    "licence_tags": [
+     "license:apache-2.0"
+    ],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "Maitreyajayaraj/data_maithili_batch_v2_01.json",
+    "gated": false,
+    "downloads": 11,
+    "licence_tags": [
+     "license:apache-2.0"
+    ],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "Maitreyajayaraj/maithili_reasoning_batch_A1",
+    "gated": false,
+    "downloads": 16,
+    "licence_tags": [
+     "license:apache-2.0"
+    ],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "Maitreyajayaraj/data_maithili_batch_A2.json",
+    "gated": false,
+    "downloads": 12,
+    "licence_tags": [
+     "license:apache-2.0"
+    ],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "Maitreyajayaraj/data_maithili_batch_A3.json",
+    "gated": false,
+    "downloads": 13,
+    "licence_tags": [
+     "license:apache-2.0"
+    ],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "Maitreyajayaraj/maithili_Agrade_reasoning_v1_02",
+    "gated": false,
+    "downloads": 13,
+    "licence_tags": [
+     "license:apache-2.0"
+    ],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "Maitreyajayaraj/data_maithili_Agrade_v1_02.json",
+    "gated": false,
+    "downloads": 7,
+    "licence_tags": [
+     "license:apache-2.0"
+    ],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "Maitreyajayaraj/maithili_Agrade_reasoning_v1_03",
+    "gated": false,
+    "downloads": 12,
+    "licence_tags": [
+     "license:apache-2.0"
+    ],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "sidddd625/adaption-digital-payments-and-banking-terms-and-topics-hindi-marathi-bhojpuri-maithili",
+    "gated": false,
+    "downloads": 24,
+    "licence_tags": [],
+    "language_tags": [
+     "language:en"
+    ],
+    "task_tags": []
+   },
+   {
+    "id": "kamal-018/Maithili-Corpus",
+    "gated": "manual",
+    "downloads": 63,
+    "licence_tags": [
+     "license:cc-by-4.0"
+    ],
+    "language_tags": [
+     "language:mai"
+    ],
+    "task_tags": []
+   },
+   {
+    "id": "kamal-018/Maithili_Poems",
+    "gated": "manual",
+    "downloads": 27,
+    "licence_tags": [
+     "license:apache-2.0"
+    ],
+    "language_tags": [
+     "language:mai"
+    ],
+    "task_tags": [
+     "task_categories:text-generation",
+     "task_categories:fill-mask"
+    ]
+   },
+   {
+    "id": "mlwiseyak/raw_maithili_audio_data",
+    "gated": "manual",
+    "downloads": 129,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "mlwiseyak/raw_maithili_audio_data_new",
+    "gated": false,
+    "downloads": 28,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "hindi-maithili/HindiMaithiliDataset",
+    "gated": "manual",
+    "downloads": 581,
+    "licence_tags": [
+     "license:cc-by-nc-4.0"
+    ],
+    "language_tags": [
+     "language:hi",
+     "language:mai"
+    ],
+    "task_tags": []
+   },
+   {
+    "id": "hindi-maithili/Hindi-Maithili-Training-Data",
+    "gated": "manual",
+    "downloads": 361,
+    "licence_tags": [
+     "license:cc-by-nc-4.0"
+    ],
+    "language_tags": [
+     "language:hi",
+     "language:mai"
+    ],
+    "task_tags": []
+   },
+   {
+    "id": "aeooooppppp/maithili-progress",
+    "gated": false,
+    "downloads": 36,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "hindi-maithili/Sample-reference",
+    "gated": false,
+    "downloads": 28,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   }
+  ],
+  "magahi": [
+   {
+    "id": "1rsh/speech-qa-magahi-hi-karya",
+    "gated": false,
+    "downloads": 55,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "1rsh/translate-magahi-hi-karya",
+    "gated": false,
+    "downloads": 50,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   }
+  ],
+  "magadhi": [],
+  "indicvoices": [
+   {
+    "id": "ai4bharat/IndicVoices",
+    "gated": "auto",
+    "downloads": 33258,
+    "licence_tags": [
+     "license:cc-by-4.0"
+    ],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "ai4bharat/indicvoices_r",
+    "gated": "auto",
+    "downloads": 22109,
+    "licence_tags": [
+     "license:cc-by-4.0"
+    ],
+    "language_tags": [
+     "language:as",
+     "language:bn",
+     "language:gu",
+     "language:hi",
+     "language:kn",
+     "language:ks",
+     "language:ml",
+     "language:mr",
+     "language:ne",
+     "language:or",
+     "language:pa",
+     "language:sa",
+     "language:ta",
+     "language:te",
+     "language:ur"
+    ],
+    "task_tags": [
+     "task_categories:text-to-speech"
+    ]
+   },
+   {
+    "id": "eswardivi/IndicVoices",
+    "gated": false,
+    "downloads": 528,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "CXDuncan/Malayalam-IndicVoices",
+    "gated": false,
+    "downloads": 72,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "asr-malayalam/indicvoices-v1a",
+    "gated": false,
+    "downloads": 133,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "WhissleAI/indicvoices_hi_tagged_transcripts",
+    "gated": false,
+    "downloads": 207,
+    "licence_tags": [
+     "license:cc-by-4.0"
+    ],
+    "language_tags": [
+     "language:hi"
+    ],
+    "task_tags": [
+     "task_categories:automatic-speech-recognition"
+    ]
+   },
+   {
+    "id": "WhissleAI/indicvoices_pa_tagged_transcripts",
+    "gated": false,
+    "downloads": 284,
+    "licence_tags": [
+     "license:cc-by-4.0"
+    ],
+    "language_tags": [
+     "language:hi"
+    ],
+    "task_tags": [
+     "task_categories:automatic-speech-recognition"
+    ]
+   },
+   {
+    "id": "WhissleAI/indicvoices_mr_tagged_transcripts",
+    "gated": false,
+    "downloads": 139,
+    "licence_tags": [
+     "license:cc-by-4.0"
+    ],
+    "language_tags": [
+     "language:hi"
+    ],
+    "task_tags": [
+     "task_categories:automatic-speech-recognition"
+    ]
+   },
+   {
+    "id": "WhissleAI/indicvoices_bn_tagged_transcripts",
+    "gated": false,
+    "downloads": 31,
+    "licence_tags": [
+     "license:cc-by-4.0"
+    ],
+    "language_tags": [
+     "language:hi"
+    ],
+    "task_tags": [
+     "task_categories:automatic-speech-recognition"
+    ]
+   },
+   {
+    "id": "SPRINGLab/IndicVoices-R_Hindi",
+    "gated": false,
+    "downloads": 1037,
+    "licence_tags": [],
+    "language_tags": [
+     "language:hi"
+    ],
+    "task_tags": [
+     "task_categories:text-to-speech"
+    ]
+   },
+   {
+    "id": "ai4bharat/IndicVoices-ST",
+    "gated": "auto",
+    "downloads": 426,
+    "licence_tags": [
+     "license:cc-by-4.0"
+    ],
+    "language_tags": [
+     "language:as",
+     "language:bn",
+     "language:gu",
+     "language:hi",
+     "language:kn",
+     "language:ml",
+     "language:mr",
+     "language:ne",
+     "language:or",
+     "language:pa",
+     "language:ta",
+     "language:te",
+     "language:ur"
+    ],
+    "task_tags": []
+   },
+   {
+    "id": "SPRINGLab/IndicVoices-R_Bengali",
+    "gated": false,
+    "downloads": 271,
+    "licence_tags": [],
+    "language_tags": [
+     "language:bn"
+    ],
+    "task_tags": []
+   },
+   {
+    "id": "SPRINGLab/IndicVoices-R_Tamil",
+    "gated": false,
+    "downloads": 591,
+    "licence_tags": [],
+    "language_tags": [
+     "language:ta"
+    ],
+    "task_tags": []
+   },
+   {
+    "id": "intelsense/indicvoices-bengali",
+    "gated": false,
+    "downloads": 156,
+    "licence_tags": [],
+    "language_tags": [
+     "language:bn"
+    ],
+    "task_tags": [
+     "task_categories:text-to-speech"
+    ]
+   },
+   {
+    "id": "Bhasaanuvaad/IndicVoices_ST",
+    "gated": false,
+    "downloads": 69,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "abhinand/AI4B-IndicVoices-Curated-v0",
+    "gated": false,
+    "downloads": 90,
+    "licence_tags": [],
+    "language_tags": [
+     "language:ta",
+     "language:hi",
+     "language:te"
+    ],
+    "task_tags": []
+   },
+   {
+    "id": "AudiopodAI/Indic_voices_dataset",
+    "gated": "auto",
+    "downloads": 67,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "adeedaiyman/IndicVoices-R_Hindi",
+    "gated": false,
+    "downloads": 4,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender0_Age0",
+    "gated": false,
+    "downloads": 19,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender0_Age2",
+    "gated": false,
+    "downloads": 14,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender0_AgeGroup_0",
+    "gated": false,
+    "downloads": 10,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender0_AgeGroup_2",
+    "gated": false,
+    "downloads": 10,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender0_Age1",
+    "gated": false,
+    "downloads": 14,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender0_AgeGroup_1",
+    "gated": false,
+    "downloads": 19,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender0_Age3",
+    "gated": false,
+    "downloads": 17,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender1_Age0",
+    "gated": false,
+    "downloads": 15,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender1_Age2",
+    "gated": false,
+    "downloads": 22,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender1_Age1",
+    "gated": false,
+    "downloads": 16,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender1_Age3",
+    "gated": false,
+    "downloads": 11,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/original_IndicVoices_R_Hindi_",
+    "gated": false,
+    "downloads": 16,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender0_Age0_quality",
+    "gated": false,
+    "downloads": 8,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender0_Age0_quality_metadata",
+    "gated": false,
+    "downloads": 12,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender0_Age3_quality",
+    "gated": false,
+    "downloads": 8,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender0_Age3_quality_metadata",
+    "gated": false,
+    "downloads": 10,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender0_Age1_quality",
+    "gated": false,
+    "downloads": 10,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender0_Age1_quality_metadata",
+    "gated": false,
+    "downloads": 12,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender0_Age2_quality",
+    "gated": false,
+    "downloads": 8,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender0_Age2_quality_metadata",
+    "gated": false,
+    "downloads": 12,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender1_Age0_quality",
+    "gated": false,
+    "downloads": 8,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender1_Age0_quality_metadata",
+    "gated": false,
+    "downloads": 11,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender1_Age2_quality",
+    "gated": false,
+    "downloads": 7,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender1_Age2_quality_metadata",
+    "gated": false,
+    "downloads": 9,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender1_Age1_quality",
+    "gated": false,
+    "downloads": 8,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender1_Age1_quality_metadata",
+    "gated": false,
+    "downloads": 10,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender1_Age3_quality",
+    "gated": false,
+    "downloads": 9,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_R_Hindi_Gender1_Age3_quality_metadata",
+    "gated": false,
+    "downloads": 12,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/description_IndicVoices_R_Hindi_",
+    "gated": false,
+    "downloads": 16,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_Hindi_audio_with_filename",
+    "gated": false,
+    "downloads": 285,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_Hindi_audio_44100hz_chunk_000",
+    "gated": false,
+    "downloads": 101,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "SayantanJoker/IndicVoices_Hindi_audio_44100hz_chunk_001",
+    "gated": false,
+    "downloads": 120,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   }
+  ],
+  "fleurs": [
+   {
+    "id": "google/fleurs",
+    "gated": false,
+    "downloads": 337156,
+    "licence_tags": [
+     "license:cc-by-4.0"
+    ],
+    "language_tags": [
+     "language:afr",
+     "language:amh",
+     "language:ara",
+     "language:asm",
+     "language:ast",
+     "language:azj",
+     "language:bel",
+     "language:ben",
+     "language:bos",
+     "language:cat",
+     "language:ceb",
+     "language:cmn",
+     "language:ces",
+     "language:cym",
+     "language:dan"
+    ],
+    "task_tags": [
+     "task_categories:automatic-speech-recognition"
+    ]
+   },
+   {
+    "id": "albertvillanova/dummy_fleurs",
+    "gated": false,
+    "downloads": 7,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "RASMUS/fleurs_asr_processed_audio",
+    "gated": false,
+    "downloads": 33,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "cahya/fleurs",
+    "gated": false,
+    "downloads": 374,
+    "licence_tags": [
+     "license:cc-by-4.0"
+    ],
+    "language_tags": [
+     "language:afr",
+     "language:amh",
+     "language:ara",
+     "language:asm",
+     "language:ast",
+     "language:azj",
+     "language:bel",
+     "language:ben",
+     "language:bos",
+     "language:cat",
+     "language:ceb",
+     "language:cmn",
+     "language:ces",
+     "language:cym",
+     "language:dan"
+    ],
+    "task_tags": [
+     "task_categories:automatic-speech-recognition"
+    ]
+   },
+   {
+    "id": "vumichien/preprocessed_jsut_jsss_css10_fleurs_common_voice_11",
+    "gated": false,
+    "downloads": 152,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "ngohuudang/fleurs",
+    "gated": "auto",
+    "downloads": 16,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "AMead10/fleurs_2_sec_chunks",
+    "gated": false,
+    "downloads": 20,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "MohammedNasri/common_voice_fleurs_with_diacs",
+    "gated": false,
+    "downloads": 71,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "MohammedNasri/wav_to_vec_common_voice_fleurs_without_diacs",
+    "gated": false,
+    "downloads": 91,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "KoddaDuck/fleurs",
+    "gated": false,
+    "downloads": 38,
+    "licence_tags": [
+     "license:apache-2.0"
+    ],
+    "language_tags": [
+     "language:zh"
+    ],
+    "task_tags": [
+     "task_categories:automatic-speech-recognition"
+    ]
+   },
+   {
+    "id": "MohammadJamalaldeen/google_fleurs_plus_common_voice_11_ar",
+    "gated": false,
+    "downloads": 45,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "MohammadJamalaldeen/google_fleurs_ar",
+    "gated": false,
+    "downloads": 29,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "MohammadJamalaldeen/google_fleurs_plus_common_voice_11_arabic_language",
+    "gated": false,
+    "downloads": 405,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "slevis/fleurs_cs",
+    "gated": false,
+    "downloads": 19,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "quocanh34/viet_fleurs",
+    "gated": false,
+    "downloads": 14,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "MohammedNasri/fleurs",
+    "gated": false,
+    "downloads": 5,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "mbazaNLP/fleurs-kinyarwanda",
+    "gated": "auto",
+    "downloads": 107,
+    "licence_tags": [
+     "license:cc-by-4.0"
+    ],
+    "language_tags": [
+     "language:rw"
+    ],
+    "task_tags": [
+     "task_categories:automatic-speech-recognition"
+    ]
+   },
+   {
+    "id": "JRHuy/vivos-fleurs",
+    "gated": false,
+    "downloads": 73,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "JRHuy/cntt2-fleurs",
+    "gated": false,
+    "downloads": 101,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "RuterNorway/Fleurs-Alpaca-EN-NO",
+    "gated": false,
+    "downloads": 33,
+    "licence_tags": [
+     "license:cc-by-4.0"
+    ],
+    "language_tags": [
+     "language:no",
+     "language:en"
+    ],
+    "task_tags": [
+     "task_categories:translation"
+    ]
+   },
+   {
+    "id": "anyspeech/fleurs_ipa",
+    "gated": false,
+    "downloads": 484,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "yashtiwari/fleurs-hi-en-ST",
+    "gated": false,
+    "downloads": 15,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "anyspeech/fleurs_test",
+    "gated": false,
+    "downloads": 75,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "dresen/fleurs_da_pseudo_labelled",
+    "gated": false,
+    "downloads": 9,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "malaysia-ai/fleurs-my-ms",
+    "gated": false,
+    "downloads": 25,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "unanam/fleurstest",
+    "gated": false,
+    "downloads": 25,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "parami-ai/google_fleurs",
+    "gated": false,
+    "downloads": 21,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "baohuynhbk14/fleurs-preprocessed-16k-whisper-large-v3",
+    "gated": false,
+    "downloads": 22,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "htdung167/fleurs-vi-preprocessed",
+    "gated": false,
+    "downloads": 29,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "htdung167/fleurs-vi-preprocessed-v2",
+    "gated": false,
+    "downloads": 76,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "loizee/fleurs_ceb",
+    "gated": false,
+    "downloads": 5,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "macabdul9/fleurs-hubert-discrete-tokens",
+    "gated": false,
+    "downloads": 36,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "RaviNaik/Fleurs-Kn",
+    "gated": false,
+    "downloads": 42,
+    "licence_tags": [
+     "license:mit"
+    ],
+    "language_tags": [
+     "language:kn"
+    ],
+    "task_tags": [
+     "task_categories:automatic-speech-recognition"
+    ]
+   },
+   {
+    "id": "Kannada-LLM-Labs/Fleurs-Kn",
+    "gated": false,
+    "downloads": 19,
+    "licence_tags": [
+     "license:mit"
+    ],
+    "language_tags": [
+     "language:kn"
+    ],
+    "task_tags": [
+     "task_categories:automatic-speech-recognition"
+    ]
+   },
+   {
+    "id": "Indic-LLM-Labs/Fleurs-Kn",
+    "gated": false,
+    "downloads": 55,
+    "licence_tags": [
+     "license:mit"
+    ],
+    "language_tags": [
+     "language:kn"
+    ],
+    "task_tags": [
+     "task_categories:automatic-speech-recognition"
+    ]
+   },
+   {
+    "id": "realnetworks-kontxt/fleurs-hs",
+    "gated": false,
+    "downloads": 77,
+    "licence_tags": [
+     "license:cc-by-4.0"
+    ],
+    "language_tags": [
+     "language:de",
+     "language:en",
+     "language:es",
+     "language:fr",
+     "language:it",
+     "language:nl",
+     "language:pl",
+     "language:sv"
+    ],
+    "task_tags": [
+     "task_categories:audio-classification"
+    ]
+   },
+   {
+    "id": "realnetworks-kontxt/fleurs-hs-vits",
+    "gated": false,
+    "downloads": 97,
+    "licence_tags": [
+     "license:cc-by-4.0"
+    ],
+    "language_tags": [
+     "language:de",
+     "language:en",
+     "language:es",
+     "language:fr",
+     "language:it",
+     "language:nl",
+     "language:pl",
+     "language:sv"
+    ],
+    "task_tags": [
+     "task_categories:audio-classification"
+    ]
+   },
+   {
+    "id": "ymoslem/FLEURS-GA-EN",
+    "gated": false,
+    "downloads": 121,
+    "licence_tags": [
+     "license:cc-by-4.0"
+    ],
+    "language_tags": [
+     "language:ga",
+     "language:en"
+    ],
+    "task_tags": [
+     "task_categories:automatic-speech-recognition",
+     "task_categories:text-to-speech",
+     "task_categories:translation"
+    ]
+   },
+   {
+    "id": "saisundaresan01/fleurs",
+    "gated": false,
+    "downloads": 13,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "mikhail-panzo/raw_fleurs_ceb",
+    "gated": false,
+    "downloads": 4,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "mikhail-panzo/raw_fleurs_fil",
+    "gated": false,
+    "downloads": 10,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "mikhail-panzo/fleurs-fil",
+    "gated": false,
+    "downloads": 7,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "mikhail-panzo/fleurs-ceb",
+    "gated": false,
+    "downloads": 9,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "ankur02/fleurs",
+    "gated": false,
+    "downloads": 82,
+    "licence_tags": [
+     "license:cc-by-4.0"
+    ],
+    "language_tags": [
+     "language:afr",
+     "language:amh",
+     "language:ara",
+     "language:asm",
+     "language:ast",
+     "language:azj",
+     "language:bel",
+     "language:ben",
+     "language:bos",
+     "language:cat",
+     "language:ceb",
+     "language:cmn",
+     "language:ces",
+     "language:cym",
+     "language:dan"
+    ],
+    "task_tags": [
+     "task_categories:automatic-speech-recognition"
+    ]
+   },
+   {
+    "id": "mikhail-panzo/fleurs-ceb-processed",
+    "gated": false,
+    "downloads": 10,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "jayasuryajsk/google-fleurs-te-romanized",
+    "gated": false,
+    "downloads": 24,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "amuseix/fleurs_full_text",
+    "gated": false,
+    "downloads": 9,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "iashchak/ru_common_voice_sova_rudevices_golos_fleurs",
+    "gated": false,
+    "downloads": 56,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "jayasuryajsk/fleurs_tts",
+    "gated": false,
+    "downloads": 29,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "mikhail-panzo/ceb-fleurs-raw",
+    "gated": false,
+    "downloads": 14,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   }
+  ],
+  "madasr": [
+   {
+    "id": "WhissleAI/MADASR2.0-Test-Read-dataset",
+    "gated": false,
+    "downloads": 15,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "WhissleAI/MADASR2.0-Test-spontaneous-speech",
+    "gated": false,
+    "downloads": 9,
+    "licence_tags": [],
+    "language_tags": [],
+    "task_tags": []
+   },
+   {
+    "id": "WhissleAI/Meta_STT_MADASR2.0_train_lg",
+    "gated": "auto",
+    "downloads": 122,
+    "licence_tags": [],
+    "language_tags": [
+     "language:bn",
+     "language:bh",
+     "language:kn",
+     "language:mr",
+     "language:te"
+    ],
+    "task_tags": [
+     "task_categories:audio-classification",
+     "task_categories:automatic-speech-recognition"
+    ]
+   }
+  ]
+ },
+ "pages": {
+  "https://spiredatasets.ee.iisc.ac.in/respincorpus": {
+   "status": 200,
+   "head": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"/><link rel=\"icon\" href=\"/favicon.ico\"/><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/><meta name=\"theme-color\" content=\"#000000\"/><meta name=\"description\" content=\"Web site created using create-react-app\"/><link rel=\"apple-touch-icon\" href=\"/logo192.png\"/><link rel=\"manifest\" href=\"/manifest.json\"/><title>Spire Datasets</title><script defer=\"defer\" src=\"/static/js/main.f613026e.js\"></script><link href=\"/static/css/main.c738048d.css\" rel=\"stylesheet\"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id=\"root\"></div></body></html>"
+  },
+  "https://huggingface.co/datasets/ARTPARK-IISc/Vaani": {
+   "status": 200,
+   "head": "<!doctype html>\n<html lang=\"en\" class=\"\">\n\t<head>\n\t\t<meta charset=\"utf-8\" />\n\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=no\" />\n\n\t\t<meta name=\"description\" content=\"Dataset with 22.5M rows (Audio, Image, Text). Explore, preview and download it on Hugging Face.\" />\n\n\t\t<meta property=\"fb:app_id\" content=\"1321688464574422\" />\n\n\t\t<meta name=\"twitter:card\" content=\"summary_large_image\" />\n\n\t\t<meta name=\"twitter:site\" content=\"@huggingface\" />\n\n\t\t<meta name=\"twitter:image\" content=\"https://cdn-thumbnails.huggingface.co/social-thumbnails/datasets/ARTPARK-IISc/Vaani.png\" />\n\n\t\t<meta property=\"og:title\" content=\"ARTPARK-IISc/Vaani · Datasets at Hugging Face\" />\n\n\t\t<meta property=\"og:description\" content=\"Dataset with 22.5M rows (Audio, Image, Text). Explore, preview and download it on Hugging Face.\" />\n\n\t\t<meta property=\"og:type\" content=\"website\" />\n\n\t\t<meta property=\"og:url\" content=\"https://huggingface.co/datasets/ARTPARK-IISc/Vaani\" />\n\n\t\t<meta property=\"og:image\" content=\"https://cdn-thumbnails.huggingface.co/social-thumbnails/datasets/ARTPARK-IISc/Vaani.png\" />\n\n\t\t<link\n\t\t\trel=\"preload\"\n\t\t\thref=\"/front/assets/fonts/source-sans-pro-latin-400-normal.woff2\"\n\t\t\tas=\"font\"\n\t\t\ttype=\"font/woff2\"\n\t\t\tcrossorigin\n\t\t/>\n\n\t\t<link\n\t\t\trel=\"preload\"\n\t\t\thref=\"/front/assets/fonts/source-sans-pro-latin-600-normal.woff2\"\n\t\t\tas=\"font\"\n\t\t\ttype=\"font/woff2\"\n\t\t\tcrossorigin\n\t\t/>\n\n\t\t<link\n\t\t\trel=\"preload\"\n\t\t\thref=\"/front/assets/fonts/source-sans-pro-latin-700-normal.woff2\"\n\t\t\tas=\"font\"\n\t\t\ttype=\"font/woff2\"\n\t\t\tcrossorigin\n\t\t/>\n\n\t\t<link rel=\"stylesheet\" href=\"/front/build/kube-eb302cf/style.css\" />\n\n\t\t<link\n\t\t\trel=\"preload\"\n\t\t\thref=\"/front/build/kube-eb302cf/katex.css\"\n\t\t\tas=\"style\"\n\t\t\tonload=\"\n\t\t\t\tthis.onload = null;\n\t\t\t\tthis.rel = 'stylesheet';\n\t\t\t\"\n\t\t/>\n\n\t\t<noscript>\n\t\t\t<link rel=\"stylesheet\" href=\"/front/build/kube-eb302cf/katex.css\" />\n\t\t</noscript>\n\n\t\t<script>\n\twindow.pendingEvents = { controller: new AbortController() };\n\tdocument.addEventListener(\n\t\t\"click\",\n\t\tfunction (event) {\n\t\t\tconst target = event.target;\n\t\t\tif (!event.isTrusted || !(target instanceof Element) || !target.closest(\".SVELTE_HYDRATER\")) {\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tconst button = target.closest(\"button\");\n\t\t\tif (\n\t\t\t\ttarget.closest(\"a[href], label, summary, input, select, textarea, [contenteditable]\")\n\t\t\t\t|| (button && button.form && button.type === \"submit\")\n\t\t\t) {\n\t\t\t\treturn;\n\t\t\t}\n\t\t\twindow.pendingEvents.click = { target, event };\n\t\t},\n\t\t{ capture: true, signal: window.pendingEvents.controller.signal },\n\t);\n\tdocument.addEventListener(\n\t\t\"keydown\",\n\t\tfunction (event) {\n\t\t\tconst target = event.target;\n\t\t\tif (\n\t\t\t\tevent.isTrusted\n\t\t\t\t&& !event.repeat\n\t\t\t\t&& (event.metaKey || event.ctrlKey || event.altKey)\n\t\t\t\t&& target instanceof Element\n\t\t\t) {\n\t\t\t\twindow.pendingEvents.keydown = { target, event };\n\t\t\t}\n\t\t},\n\t\t{ capture: true, signal: window.pendingEvents.controller.signal },\n\t);\n</script>\n<script>const guestTheme = document.cookie.match(/theme=(\\w+)/)?.[1]; document.documentElement.classList.toggle('dark', guestTheme === 'dark' || ( (!guestTheme || guestTheme === 'system') && window.matchMedia('(prefers-color-scheme: dark)').matches));</script>\n<link rel=\"canonical\" href=\"https://huggingface.co/datasets/ARTPARK-IISc/Vaani\"> <script type=\"application/ld+json\">{\n  \"@context\": \"https:\\/\\/schema.org\",\n  \"@type\": \"Dataset\",\n  \"name\": \"Vaani\",\n  \"description\": \"VAANI is an India-representative multi-modal multi-lingual dataset. \\nThe current version (phase 1- 80 districts, phase 2- 85 districts) contains ~31278 hours of spontaenous,image-prompted speech by 156K speakers across 165 districts, talking about 288K images covering 105 languages.\\nFrom this audio data, 2,122 hours of transcribed data(text) is available, spanning almost evenly across the 165 districts. \\nProject Vaani, by IISc, Bangalore and ARTPARK, is capturing the true diversity of India’s… See the full description on the dataset page: https:\\/\\/huggingface.co\\/datasets\\/ARTPARK-IISc\\/Vaani."
+  },
+  "https://huggingface.co/datasets/ai4bharat/IndicVoices": {
+   "status": 200,
+   "head": "<!doctype html>\n<html lang=\"en\" class=\"\">\n\t<head>\n\t\t<meta charset=\"utf-8\" />\n\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=no\" />\n\n\t\t<meta name=\"description\" content=\"Dataset with 6.38M rows (Audio, Text). Explore, preview and download it on Hugging Face.\" />\n\n\t\t<meta property=\"fb:app_id\" content=\"1321688464574422\" />\n\n\t\t<meta name=\"twitter:card\" content=\"summary_large_image\" />\n\n\t\t<meta name=\"twitter:site\" content=\"@huggingface\" />\n\n\t\t<meta name=\"twitter:image\" content=\"https://cdn-thumbnails.huggingface.co/social-thumbnails/datasets/ai4bharat/IndicVoices.png\" />\n\n\t\t<meta property=\"og:title\" content=\"ai4bharat/IndicVoices · Datasets at Hugging Face\" />\n\n\t\t<meta property=\"og:description\" content=\"Dataset with 6.38M rows (Audio, Text). Explore, preview and download it on Hugging Face.\" />\n\n\t\t<meta property=\"og:type\" content=\"website\" />\n\n\t\t<meta property=\"og:url\" content=\"https://huggingface.co/datasets/ai4bharat/IndicVoices\" />\n\n\t\t<meta property=\"og:image\" content=\"https://cdn-thumbnails.huggingface.co/social-thumbnails/datasets/ai4bharat/IndicVoices.png\" />\n\n\t\t<link\n\t\t\trel=\"preload\"\n\t\t\thref=\"/front/assets/fonts/source-sans-pro-latin-400-normal.woff2\"\n\t\t\tas=\"font\"\n\t\t\ttype=\"font/woff2\"\n\t\t\tcrossorigin\n\t\t/>\n\n\t\t<link\n\t\t\trel=\"preload\"\n\t\t\thref=\"/front/assets/fonts/source-sans-pro-latin-600-normal.woff2\"\n\t\t\tas=\"font\"\n\t\t\ttype=\"font/woff2\"\n\t\t\tcrossorigin\n\t\t/>\n\n\t\t<link\n\t\t\trel=\"preload\"\n\t\t\thref=\"/front/assets/fonts/source-sans-pro-latin-700-normal.woff2\"\n\t\t\tas=\"font\"\n\t\t\ttype=\"font/woff2\"\n\t\t\tcrossorigin\n\t\t/>\n\n\t\t<link rel=\"stylesheet\" href=\"/front/build/kube-eb302cf/style.css\" />\n\n\t\t<link\n\t\t\trel=\"preload\"\n\t\t\thref=\"/front/build/kube-eb302cf/katex.css\"\n\t\t\tas=\"style\"\n\t\t\tonload=\"\n\t\t\t\tthis.onload = null;\n\t\t\t\tthis.rel = 'stylesheet';\n\t\t\t\"\n\t\t/>\n\n\t\t<noscript>\n\t\t\t<link rel=\"stylesheet\" href=\"/front/build/kube-eb302cf/katex.css\" />\n\t\t</noscript>\n\n\t\t<script>\n\twindow.pendingEvents = { controller: new AbortController() };\n\tdocument.addEventListener(\n\t\t\"click\",\n\t\tfunction (event) {\n\t\t\tconst target = event.target;\n\t\t\tif (!event.isTrusted || !(target instanceof Element) || !target.closest(\".SVELTE_HYDRATER\")) {\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tconst button = target.closest(\"button\");\n\t\t\tif (\n\t\t\t\ttarget.closest(\"a[href], label, summary, input, select, textarea, [contenteditable]\")\n\t\t\t\t|| (button && button.form && button.type === \"submit\")\n\t\t\t) {\n\t\t\t\treturn;\n\t\t\t}\n\t\t\twindow.pendingEvents.click = { target, event };\n\t\t},\n\t\t{ capture: true, signal: window.pendingEvents.controller.signal },\n\t);\n\tdocument.addEventListener(\n\t\t\"keydown\",\n\t\tfunction (event) {\n\t\t\tconst target = event.target;\n\t\t\tif (\n\t\t\t\tevent.isTrusted\n\t\t\t\t&& !event.repeat\n\t\t\t\t&& (event.metaKey || event.ctrlKey || event.altKey)\n\t\t\t\t&& target instanceof Element\n\t\t\t) {\n\t\t\t\twindow.pendingEvents.keydown = { target, event };\n\t\t\t}\n\t\t},\n\t\t{ capture: true, signal: window.pendingEvents.controller.signal },\n\t);\n</script>\n<script>const guestTheme = document.cookie.match(/theme=(\\w+)/)?.[1]; document.documentElement.classList.toggle('dark', guestTheme === 'dark' || ( (!guestTheme || guestTheme === 'system') && window.matchMedia('(prefers-color-scheme: dark)').matches));</script>\n<link rel=\"canonical\" href=\"https://huggingface.co/datasets/ai4bharat/IndicVoices\"> <script type=\"application/ld+json\">{\n  \"@context\": \"https:\\/\\/schema.org\",\n  \"@type\": \"Dataset\",\n  \"name\": \"IndicVoices\",\n  \"description\": \"\\n\\t\\n\\t\\t\\n\\t\\n\\t\\n\\t\\tIndicVoices: Towards building an Inclusive Multilingual Speech Dataset for Indian Languages\\n\\t\\n\\n\\n  \\n  \\n  \\n\\n\\n\\n\\t\\n\\t\\t\\n\\t\\n\\t\\n\\t\\tUpdates\\n\\t\\n\\n\\n[23 December 2025] We now have 11,200 hours of transcribed data! 🎉\\n\\n\\n\\t\\n\\t\\t\\n\\t\\n\\t\\n\\t\\tOverview\\n\\t\\n\\nINDICVOICES is a dataset of natural and spontaneous speech containing a total of 23.7K hours of read (8%), extempore (76%) and conversational (15%) audio from 51K speakers covering 400+ Indian districts and 22 languages. Of these 23.7K hours, 11.2K hours have… See the full description on the dataset page"
+  },
+  "https://huggingface.co/datasets/google/fleurs": {
+   "status": 200,
+   "head": "<!doctype html>\n<html lang=\"en\" class=\"\">\n\t<head>\n\t\t<meta charset=\"utf-8\" />\n\n\t\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, user-scalable=no\" />\n\n\t\t<meta name=\"description\" content=\"Dataset with 768k rows (Audio, Text). Explore, preview and download it on Hugging Face.\" />\n\n\t\t<meta property=\"fb:app_id\" content=\"1321688464574422\" />\n\n\t\t<meta name=\"twitter:card\" content=\"summary_large_image\" />\n\n\t\t<meta name=\"twitter:site\" content=\"@huggingface\" />\n\n\t\t<meta name=\"twitter:image\" content=\"https://cdn-thumbnails.huggingface.co/social-thumbnails/datasets/google/fleurs.png\" />\n\n\t\t<meta property=\"og:title\" content=\"google/fleurs · Datasets at Hugging Face\" />\n\n\t\t<meta property=\"og:description\" content=\"Dataset with 768k rows (Audio, Text). Explore, preview and download it on Hugging Face.\" />\n\n\t\t<meta property=\"og:type\" content=\"website\" />\n\n\t\t<meta property=\"og:url\" content=\"https://huggingface.co/datasets/google/fleurs\" />\n\n\t\t<meta property=\"og:image\" content=\"https://cdn-thumbnails.huggingface.co/social-thumbnails/datasets/google/fleurs.png\" />\n\n\t\t<link\n\t\t\trel=\"preload\"\n\t\t\thref=\"/front/assets/fonts/source-sans-pro-latin-400-normal.woff2\"\n\t\t\tas=\"font\"\n\t\t\ttype=\"font/woff2\"\n\t\t\tcrossorigin\n\t\t/>\n\n\t\t<link\n\t\t\trel=\"preload\"\n\t\t\thref=\"/front/assets/fonts/source-sans-pro-latin-600-normal.woff2\"\n\t\t\tas=\"font\"\n\t\t\ttype=\"font/woff2\"\n\t\t\tcrossorigin\n\t\t/>\n\n\t\t<link\n\t\t\trel=\"preload\"\n\t\t\thref=\"/front/assets/fonts/source-sans-pro-latin-700-normal.woff2\"\n\t\t\tas=\"font\"\n\t\t\ttype=\"font/woff2\"\n\t\t\tcrossorigin\n\t\t/>\n\n\t\t<link rel=\"stylesheet\" href=\"/front/build/kube-eb302cf/style.css\" />\n\n\t\t<link\n\t\t\trel=\"preload\"\n\t\t\thref=\"/front/build/kube-eb302cf/katex.css\"\n\t\t\tas=\"style\"\n\t\t\tonload=\"\n\t\t\t\tthis.onload = null;\n\t\t\t\tthis.rel = 'stylesheet';\n\t\t\t\"\n\t\t/>\n\n\t\t<noscript>\n\t\t\t<link rel=\"stylesheet\" href=\"/front/build/kube-eb302cf/katex.css\" />\n\t\t</noscript>\n\n\t\t<script>\n\twindow.pendingEvents = { controller: new AbortController() };\n\tdocument.addEventListener(\n\t\t\"click\",\n\t\tfunction (event) {\n\t\t\tconst target = event.target;\n\t\t\tif (!event.isTrusted || !(target instanceof Element) || !target.closest(\".SVELTE_HYDRATER\")) {\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tconst button = target.closest(\"button\");\n\t\t\tif (\n\t\t\t\ttarget.closest(\"a[href], label, summary, input, select, textarea, [contenteditable]\")\n\t\t\t\t|| (button && button.form && button.type === \"submit\")\n\t\t\t) {\n\t\t\t\treturn;\n\t\t\t}\n\t\t\twindow.pendingEvents.click = { target, event };\n\t\t},\n\t\t{ capture: true, signal: window.pendingEvents.controller.signal },\n\t);\n\tdocument.addEventListener(\n\t\t\"keydown\",\n\t\tfunction (event) {\n\t\t\tconst target = event.target;\n\t\t\tif (\n\t\t\t\tevent.isTrusted\n\t\t\t\t&& !event.repeat\n\t\t\t\t&& (event.metaKey || event.ctrlKey || event.altKey)\n\t\t\t\t&& target instanceof Element\n\t\t\t) {\n\t\t\t\twindow.pendingEvents.keydown = { target, event };\n\t\t\t}\n\t\t},\n\t\t{ capture: true, signal: window.pendingEvents.controller.signal },\n\t);\n</script>\n<script>const guestTheme = document.cookie.match(/theme=(\\w+)/)?.[1]; document.documentElement.classList.toggle('dark', guestTheme === 'dark' || ( (!guestTheme || guestTheme === 'system') && window.matchMedia('(prefers-color-scheme: dark)').matches));</script>\n<link rel=\"canonical\" href=\"https://huggingface.co/datasets/google/fleurs\"> <script type=\"application/ld+json\">{\n  \"@context\": {\n    \"@language\": \"en\",\n    \"@vocab\": \"https:\\/\\/schema.org\\/\",\n    \"arrayShape\": \"cr:arrayShape\",\n    \"citeAs\": \"cr:citeAs\",\n    \"column\": \"cr:column\",\n    \"conformsTo\": \"dct:conformsTo\",\n    \"containedIn\": \"cr:containedIn\",\n    \"cr\": \"http:\\/\\/mlcommons.org\\/croissant\\/\",\n    \"data\": {\n      \"@id\": \"cr:data\",\n      \"@type\": \"@json\"\n    },\n    \"dataBiases\": \"cr:dataBiases\",\n    \"dataCollection\": \"cr:dataCollection\",\n    \"dataType\": {\n      \"@id\": \"cr:dataType\",\n      \"@type\": \"@vocab\"\n    },\n    \"dct\": \"http:\\/\\/purl.org\\/dc\\/terms\\/\",\n    \"extract\": \"cr:extract\",\n    \"field\": \"cr:field\",\n    \"fileProperty\": \"cr:fileProperty\",\n    \"fileObject\": \"cr:fileObject\",\n    \"fileSet\": \"cr:fileSet\",\n    \"format\": \"cr:format\",\n"
+  },
+  "https://commonvoice.mozilla.org/en/datasets": {
+   "status": 200,
+   "head": "<!doctype html><html lang=\"en\"><head><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/><meta charset=\"utf-8\"/><title>Common Voice</title><meta name=\"google-site-verification\" content=\"INju26zkno9w88GUk0U7QX8ACKiHSkfJZlCBa-gfCMw\"/><meta property=\"og:type\" content=\"product\"/><meta property=\"og:title\" content=\"Mozilla Common Voice\"/><meta property=\"og:url\" content=\"https://commonvoice.mozilla.org/\"/><meta property=\"og:image\" content=\"https://commonvoice.mozilla.org/img/cv-social-1024x512.jpg\"/><meta property=\"og:image:width\" content=\"1024\"/><meta property=\"og:image:height\" content=\"512\"/><meta property=\"og:image\" content=\"https://commonvoice.mozilla.org/img/cv-social-1024x512@2x.jpg\"/><meta property=\"og:image:width\" content=\"2048\"/><meta property=\"og:image:height\" content=\"1024\"/><meta property=\"og:image\" content=\"https://commonvoice.mozilla.org/img/cv-social-1024x512@3x.jpg\"/><meta property=\"og:image:width\" content=\"3072\"/><meta property=\"og:image:height\" content=\"1536\"/><meta name=\"twitter:card\" content=\"summary_large_image\"/><meta name=\"twitter:site\" content=\"@mozilla\"/><meta name=\"twitter:creator\" content=\"@mikehenrty\"/><link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"/><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin/><link href=\"https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Mozilla+Text:wght@400;600&family=Zilla+Slab:wght@400;600&family=Inter:wght@400;600&family=Noto+Serif:wght@400;700&display=swap\" rel=\"stylesheet\"/><link rel=\"apple-touch-icon\" href=\"https://commonvoice.mozilla.org/img/voice-touch-icon.png\"/><script>if (navigator.doNotTrack === '1' || navigator.doNotTrack === 'yes'\n      ) {\n        console.log('do not track header set, disabling analytics');\n        window.ga = function() {};\n      } else {\n        // default to non-production GA stream\n        let gaId = 'UA-194612451-1';\n        if (window.location.origin === 'https://commonvoice.mozilla.org') {\n          gaId = 'UA-194612451-2';\n        }\n        (function(i, s, o, g, r, a, m) {\n          i['GoogleAnalyticsObject'] = r;\n          (i[r] = i[r] || function() {\n            (i[r].q = i[r].q || []).push(arguments);\n          }), (i[r].l = 1 * new Date());\n          (a = s.createElement(o)), (m = s.getElementsByTagName(o)[0]);\n          a.async = 1; a.src = g; m.parentNode.insertBefore(a, m);\n        })(\n          window, document, 'script', 'https://www.google-analytics.com/analytics.js', 'ga');\n        ga('create', gaId, 'auto');\n        ga('send', 'pageview');\n      }</script><script async>(function (w, d, s, l, i) {\n        w[l] = w[l] || [];\n        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });\n        var f = d.getElementsByTagName(s)[0],\n          j = d.createElement(s),\n          dl = l != 'dataLayer' ? '&l=' + l : '';\n        j.async = true;\n        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;\n        f.parentNode.insertBefore(j, f);\n      })(window, document, 'script', 'dataLayer', 'GTM-T4DZBR7');</script><script async src=\"https://www.googletagmanager.com/gtag/js?id=G-DZ7RGQV8G2\"></script><script async>window.dataLayer = window.dataLayer || []\n      function gtag() {\n        dataLayer.push(arguments)\n      }\n      gtag('js', new Date())\n\n      gtag('config', 'G-DZ7RGQV8G2')</script><script async>(function (w, d, s, n, a) {\n        if (!w[n]) {\n          var l = 'call,catch,on,once,set,then,track'.split(','),\n            i,\n            o = function (n) {\n              return 'function' == typeof n\n                ? o.l.push([arguments]) && o\n                : function () {\n                    return o.l.push([n, arguments]) && o;\n                  };\n            },\n            t = d.getElementsByTagName(s)[0],\n            j = d.createElement(s);\n          j.async = !0;\n          j.src = 'https://cdn.fundraiseup.com/widget/' + a;\n          t.parentNode.insertBefore(j, t);\n          o.s = Date.now();\n          o.v = 4;\n          o.h "
+  }
+ },
+ "cards": {
+  "ksingla025/iisc-respin-bengali-test": "---\ndataset_info:\n  features:\n  - name: audio_filepath\n    dtype: string\n  - name: text\n    dtype: string\n  - name: duration\n    dtype: float32\n  - name: language\n    dtype: string\n  splits:\n  - name: bengali\n    num_bytes: 24101879\n    num_examples: 82734\n  download_size: 6746946\n  dataset_size: 24101879\nconfigs:\n- config_name: default\n  data_files:\n  - split: bengali\n    path: data/bengali-*\n---\n",
+  "maddi99/respin_bengali_combined_asr": "HTTP 404",
+  "rimrafadii/respin-iisc": "---\r\nannotations_creators:\r\n- crowdsourced\r\n- expert-generated\r\nlanguage_creators:\r\n- crowdsourced\r\nlanguage:\r\n- bho\r\n- ben\r\n- hne\r\n- hin\r\n- kan\r\n- mag\r\n- mai\r\n- mar\r\n- tel\r\nlicense: cc-by-4.0\r\ntask_categories:\r\n- automatic-speech-recognition\r\npretty_name: IISc RESPIN Multilingual & Dialectal Speech Corpus\r\ntags:\r\n- audio\r\n- speech\r\n- automatic-speech-recognition\r\n- respin\r\n- indian-languages\r\n- dialects\r\nsize_categories:\r\n- 1M<n<10M\r\nconfigs:\r\n  - config_name: default\r\n    data_files:\r\n      - split: train_clean_bh\r\n        path: data/bh/train_clean-*\r\n      - split: test_bh\r\n        path: data/bh/test-*\r\n      - split: train_clean_bn\r\n        path: data/bn/train_clean-*\r\n      - split: test_bn\r\n        path: data/bn/test-*\r\n      - split: train_clean_ch\r\n        path: data/ch/train_clean-*\r\n      - split: test_ch\r\n        path: data/ch/test-*\r\n      - split: train_clean_hi\r\n        path: data/hi/train_clean-*\r\n      - split: test_hi\r\n        path: data/hi/test-*\r\n      - split: train_clean_kn\r\n        path: data/kn/train_clean-*\r\n      - split: test_kn\r\n        path: data/kn/test-*\r\n      - split: train_clean_mg\r\n        path: data/mg/train_clean-*\r\n      - split: test_mg\r\n        path: data/mg/test-*\r\n      - split: train_clean_mr\r\n        path: data/mr/train_clean-*\r\n      - split: test_mr\r\n        path: data/mr/test-*\r\n      - split: train_clean_mt\r\n        path: data/mt/train_clean-*\r\n      - split: test_mt\r\n        path: data/mt/test-*\r\n      - split: train_clean_te\r\n        path: data/te/train_clean-*\r\n      - split: test_te\r\n        path: data/te/test-*\r\n  - config_name: bh\r\n    data_files:\r\n      - split: train_clean\r\n        path: data/bh/train_clean-*\r\n      - split: test\r\n        path: data/bh/test-*\r\n  - config_name: bn\r\n    data_files:\r\n      - split: train_clean\r\n        path: data/bn/train_clean-*\r\n      - split: test\r\n        path: data/bn/test-*\r\n  - config_name: ch\r\n    data_files:\r\n      - split: train_clean\r\n        path: data/ch/train_clean-*\r\n      - split: test\r\n        path: data/ch/test-*\r\n  - config_name: hi\r\n    data_files:\r\n      - split: train_clean\r\n        path: data/hi/train_clean-*\r\n      - split: test\r\n        path: data/hi/test-*\r\n  - config_name: kn\r\n    data_files:\r\n      - split: train_clean\r\n        path: data/kn/train_clean-*\r\n      - split: test\r\n        path: data/kn/test-*\r\n  - config_name: mg\r\n    data_files:\r\n      - split: train_clean\r\n        path: data/mg/train_clean-*\r\n      - split: test\r\n        path: data/mg/test-*\r\n  - config_name: mr\r\n    data_files:\r\n      - split: train_clean\r\n        path: data/mr/train_clean-*\r\n      - split: test\r\n        path: data/mr/test-*\r\n  - config_name: mt\r\n    data_files:\r\n      - split: train_clean\r\n        path: data/mt/train_clean-*\r\n      - split: test\r\n        path: data/mt/test-*\r\n  - config_name: te\r\n    data_files:\r\n      - split: train_clean\r\n        path: data/te/train_clean-*\r\n      - split: test\r\n        path: data/te/test-*\r\n---\r\n\r\n# IISc RESPIN Multilingual & Dialectal Speech Dataset\r\n\r\nThis repository hosts speech data from the **RESPIN (Recognizing Speech in Indian Languages)** project created by the **Indian Institute of Science (IISc), Bengaluru**.\r\n\r\n- **Reference Repository**: [saurabhk0317/respin_data_neurips25](https://github.com/saurabhk0317/respin_data_neurips25)\r\n- **Catalogue ID**: `RESPIN-S1.0`\r\n- **Audio Format**: 16 kHz, 16-bit Mono (lossless FLAC in `train_clean` Parquet shards; WAV in `test` Parquet shards)\r\n\r\n---\r\n\r\n## Quick Usage\r\n\r\n### Load language-wise `train_clean` and `test` splits\r\n\r\n```python\r\nfrom datasets import load_dataset\r\n\r\n# Load Marathi train_clean split (streaming recommended for large splits)\r\nds_mr_train = load_dataset(\"rimrafadii/respin-iisc\", \"mr\", split=\"train_clean\", streaming=True)\r\nfor sample in ds_mr_train:\r\n    print(sample[\"text\"], sample[\"dialect\"], sample[\"duration\"])\r\n    break\r\n\r\n# Load Marathi test split\r\nds_mr_test = load_dataset(\"rimrafadii/respin-iisc\", \"mr\", split=\"test\")\r\n```\r\n\r\n### Load via language split in `default` config\r\n\r\n```python\r\nds = load_dataset(\"rimrafadii/respin-iisc\", split=\"train_clean_mr\", streaming=True)\r\nds_test = load_dataset(\"rimrafadii/respin-iisc\", split=\"test_mr\")\r\n```\r\n\r\n---\r\n\r\n## Covered Languages, Splits & Dialects\r\n\r\nThe dataset spans 9 major Indian languages across 38 distinct dialects:\r\n\r\n| Language | Code | Dialect IDs | Domains | `test` Samples | `train_clean` Samples | `train_clean` Hours | `train_clean` Status |\r\n|---|---|---|---|---:|---:|---:|---|\r\n| **Bhojpuri** | `bh` | D1, D2, D3 | Agriculture, Banking | 2,220 | 694,738 | 889.61 | Available |\r\n| **Bengali** | `bn` | D1, D2, D3, D4, D5 | Agriculture, Banking | 2,174 | 645,791 | 894.60 | Available |\r\n| **Chhattisgarhi** | `ch` | D1, D2, D3, D4 | Agriculture, Banking | 2,234 | 640,649 | 1,009.09 | Available |\r\n| **Hindi** | `hi` | D1, D2, D3, D4, D5 | Agriculture, Banking | 2,288 | 574,544 | 712.61 | Available |\r\n| **Kannada** | `kn` | D1, D2, D3, D4, D5 | Agriculture, Banking | 2,161 | 554,398 | 888.72 | Available |\r\n| **Magahi** | `mg` | D1, D2, D3, D4 | Agriculture, Banking | 2,193 | 769,679 | 1,066.30 | Available |\r\n| **Marathi** | `mr` | D1, D2, D3, D4 | Agriculture, Banking | 2,170 | 809,934 | 1,026.06 | Available |\r\n| **Maithili** | `mt` | D1, D2, D3, D4 | Agriculture, Banking | 2,172 | 392,739 | 552.16 | Available |\r\n| **Telugu** | `te` | D1, D2, D3, D4 | Agriculture, Banking | 2,226 | 702,883 | 1,021.16 | Available |\r\n\r\n---\r\n\r\n## Features & Schema\r\n\r\nEach sample contains:\r\n- `id`: Unique utterance key\r\n- `audio`: Hugging Face `Audio` feature (`path`, `bytes`, 16 kHz)\r\n- `text`: Native script transcription\r\n- `transcription`: Text transcription (standard ASR column)\r\n- `dialect`: Dialect identifier (`D1`, `D2`, `D3`, ...)\r\n- `speaker_id`: Speaker identifier\r\n- `speaker_id_reassigned`: Reassigned speaker identifier\r\n- `gender`: Speaker gender (`MALE` / `FEMALE`)\r\n- `age_group`: Age bracket (e.g. `21-25`, `36-40`)\r\n- `domain`: `Agriculture` or",
+  "sulabhkatiyar/tinyasr-respin": "HTTP 401",
+  "respinosamena/Thirty-20B-Curated": "---\nconfigs:\n- config_name: train\n  data_files: \"train/*.parquet\"\n- config_name: cooldown\n  data_files: \"cooldown/*.parquet\"\n- config_name: validation\n  data_files: \"val/*.parquet\"\n---\n\n# Thirty-20B-Curated\n\nCurated, quality-filtered, Bloom-deduplicated **~20.0B-token** pre-training dataset built for **Thirty (`TurboSynthesis-30M`)**.\n\n## Splits\n- **`train/` (`170` Zstd Parquet shards, ~`17.01B` tokens):** 50% Elite Educational Web (`score_edu >= 5.5`), 22% Synthetic Textbooks (`cosmopedia-v2`, non-reddit), 15% Step-by-Step Math (`finemath-4plus` + `infiwebmath-4plus`), 11% Execution/AST-Verified Python (`OpenCodeInstruct` + `codeparrot-clean`), 2% Strict Schema/Syntax-Validated JSON (`json.loads` verified).\n- **`cooldown/` (`30` Zstd Parquet shards, ~`3.00B` tokens):** 35% Long `>=4k`-token elite documents, 22% top Textbooks, 23% top Math (`finemath-4plus`), 17% top Python (`test_score >= 0.99`), 3% Validated JSON.\n- **`val/`:** Leakage-free held-out `val_edu`, `val_math`, `val_code`, `val_long8k`, and `val_json`.\n- **`tokenizer/`:** Custom `tok_32k.json` BPE tokenizer (`4.53 B/tok`).\n",
+  "salmankhanpm/RESPIN": "HTTP 404",
+  "ragunath-ravi/vaani-tamil-transcribed": "---\nlanguage:\n- ta\nlicense: cc-by-4.0\ntask_categories:\n- automatic-speech-recognition\n- text-to-speech\npretty_name: Vaani Tamil Transcribed\nsize_categories:\n- 100K<n<1M\nconfigs:\n- config_name: default\n  data_files:\n  - split: train\n    path: data/train-*.parquet\n---\n\n# Vaani Tamil Transcribed\n\nFull Tamil split of **Project Vaani** (`ARTPARK-IISc/Vaani`) with complete native-script Tamil transcriptions generated using **Bodhan AI's Indic-Transcribe-core** for all previously untranscribed utterances (while preserving original human transcriptions).\n\n## Dataset Summary\n\n| Metric | Value |\n| :--- | :--- |\n| **Language** | Tamil (`ta`, native Tamil script) |\n| **Total Shards** | 355 Parquet files (`data/train-00000-of-00355.parquet` .. `data/train-00354-of-00355.parquet`) |\n| **Total Utterances** | 916,681 |\n| **Total Audio Duration** | 848.21 hours |\n| **Human Transcribed (`isTranscriptionAvailable == \"Yes\"`)** | 24,429 utterances |\n| **ASR Transcribed (`isTranscriptionAvailable == \"ASR\"`)** | 892,252 utterances |\n| **License** | CC-BY-4.0 (inherited from Project Vaani) |\n\n## Usage\n\n```python\nfrom datasets import load_dataset\n\nds = load_dataset(\"ragunath-ravi/vaani-tamil-transcribed\", split=\"train\")\nprint(ds[0][\"duration\"], ds[0][\"isTranscriptionAvailable\"], ds[0][\"transcript\"])\n```\n\n## Acknowledgements\n\n- **Source Audio & Metadata:** [ARTPARK-IISc/Vaani](https://huggingface.co/datasets/ARTPARK-IISc/Vaani) (Project Vaani by IISc Bangalore & ARTPARK)\n- **ASR Transcription Model:** [bodhan-ai/indic-transcribe-core](https://huggingface.co/bodhan-ai/indic-transcribe-core) (Bodhan AI / AI4Bharat)\n",
+  "ARTPARK-IISc/Vaani": "HTTP 401",
+  "adarshxs/vaani_iisc_dataset": "HTTP 401",
+  "ruchirsahni/Vaani_Gorakhpur_tran_hin_audio": "---\ndataset_info:\n  features:\n  - name: id\n    dtype: int64\n  - name: file_name\n    dtype: string\n  - name: file_url\n    dtype: string\n  - name: metadata\n    dtype: string\n  - name: transcription\n    dtype: string\n  - name: audio\n    dtype:\n      audio:\n        sampling_rate: 16000\n  splits:\n  - name: train\n    num_bytes: 256943477.0\n    num_examples: 991\n  download_size: 254454352\n  dataset_size: 256943477.0\nconfigs:\n- config_name: default\n  data_files:\n  - split: train\n    path: data/train-*\n---\n",
+  "ruchirsahni/Vaani_Nagaur_tran_hin_audio": "---\ndataset_info:\n  features:\n  - name: id\n    dtype: int64\n  - name: file_name\n    dtype: string\n  - name: file_url\n    dtype: string\n  - name: metadata\n    dtype: string\n  - name: audio\n    dtype:\n      audio:\n        sampling_rate: 16000\n  - name: transcription\n    dtype: string\n  splits:\n  - name: train\n    num_bytes: 104835387.0\n    num_examples: 393\n  download_size: 103960455\n  dataset_size: 104835387.0\nconfigs:\n- config_name: default\n  data_files:\n  - split: train\n    path: data/train-*\n---\n",
+  "ruchirsahni/Vaani_Jyotibha_tran_hin_audio": "---\ndataset_info:\n  features:\n  - name: id\n    dtype: int64\n  - name: file_name\n    dtype: string\n  - name: file_url\n    dtype: string\n  - name: metadata\n    dtype: string\n  - name: audio\n    dtype:\n      audio:\n        sampling_rate: 16000\n  - name: transcription\n    dtype: string\n  splits:\n  - name: train\n    num_bytes: 602302576.625\n    num_examples: 2491\n  download_size: 596530814\n  dataset_size: 602302576.625\nconfigs:\n- config_name: default\n  data_files:\n  - split: train\n    path: data/train-*\n---\n",
+  "ruchirsahni/Vaani_Tehri_tran_hin_audio": "---\ndataset_info:\n  features:\n  - name: id\n    dtype: int64\n  - name: file_name\n    dtype: string\n  - name: file_url\n    dtype: string\n  - name: metadata\n    dtype: string\n  - name: audio\n    dtype:\n      audio:\n        sampling_rate: 16000\n  - name: transcription\n    dtype: string\n  splits:\n  - name: train\n    num_bytes: 526281103.625\n    num_examples: 2099\n  download_size: 519960523\n  dataset_size: 526281103.625\nconfigs:\n- config_name: default\n  data_files:\n  - split: train\n    path: data/train-*\n---\n",
+  "ruchirsahni/Vaani_Dhule_tran_hin_audio": "---\ndataset_info:\n  features:\n  - name: id\n    dtype: int64\n  - name: file_name\n    dtype: string\n  - name: file_url\n    dtype: string\n  - name: metadata\n    dtype: string\n  - name: audio\n    dtype:\n      audio:\n        sampling_rate: 16000\n  - name: transcription\n    dtype: string\n  splits:\n  - name: train\n    num_bytes: 317940916.875\n    num_examples: 1169\n  download_size: 315270340\n  dataset_size: 317940916.875\nconfigs:\n- config_name: default\n  data_files:\n  - split: train\n    path: data/train-*\n---\n",
+  "ruchirsahni/Vaani_Balrampur_tran_hin_audio": "---\ndataset_info:\n  features:\n  - name: id\n    dtype: int64\n  - name: file_name\n    dtype: string\n  - name: file_url\n    dtype: string\n  - name: metadata\n    dtype: string\n  - name: audio\n    dtype:\n      audio:\n        sampling_rate: 16000\n  - name: transcription\n    dtype: string\n  splits:\n  - name: train\n    num_bytes: 754088715.5\n    num_examples: 3108\n  download_size: 749128169\n  dataset_size: 754088715.5\nconfigs:\n- config_name: default\n  data_files:\n  - split: train\n    path: data/train-*\n---\n",
+  "ruchirsahni/Vaani_Mysore_tran_kan_audio": "---\ndataset_info:\n  features:\n  - name: id\n    dtype: int64\n  - name: file_name\n    dtype: string\n  - name: file_url\n    dtype: string\n  - name: metadata\n    dtype: string\n  - name: audio\n    dtype:\n      audio:\n        sampling_rate: 16000\n  - name: transcription\n    dtype: string\n  splits:\n  - name: train\n    num_bytes: 501591106.5\n    num_examples: 1940\n  download_size: 489106398\n  dataset_size: 501591106.5\nconfigs:\n- config_name: default\n  data_files:\n  - split: train\n    path: data/train-*\n---\n",
+  "ruchirsahni/Vaani_Dharwad_tran_kan_audio": "---\ndataset_info:\n  features:\n  - name: id\n    dtype: int64\n  - name: file_name\n    dtype: string\n  - name: file_url\n    dtype: string\n  - name: metadata\n    dtype: string\n  - name: audio\n    dtype:\n      audio:\n        sampling_rate: 16000\n  - name: transcription\n    dtype: string\n  splits:\n  - name: train\n    num_bytes: 493765304.625\n    num_examples: 2059\n  download_size: 483854538\n  dataset_size: 493765304.625\nconfigs:\n- config_name: default\n  data_files:\n  - split: train\n    path: data/train-*\n---\n",
+  "ruchirsahni/Vaani_DakshinKannada_tran_kan_audio": "---\ndataset_info:\n  features:\n  - name: id\n    dtype: int64\n  - name: file_name\n    dtype: string\n  - name: file_url\n    dtype: string\n  - name: metadata\n    dtype: string\n  - name: audio\n    dtype:\n      audio:\n        sampling_rate: 16000\n  - name: transcription\n    dtype: string\n  splits:\n  - name: train\n    num_bytes: 136583266.0\n    num_examples: 597\n  download_size: 135469752\n  dataset_size: 136583266.0\nconfigs:\n- config_name: default\n  data_files:\n  - split: train\n    path: data/train-*\n---\n",
+  "ruchirsahni/Vaani_Nagpur_tran_hin_audio": "---\ndataset_info:\n  features:\n  - name: id\n    dtype: int64\n  - name: file_name\n    dtype: string\n  - name: file_url\n    dtype: string\n  - name: metadata\n    dtype: string\n  - name: audio\n    dtype:\n      audio:\n        sampling_rate: 16000\n  - name: transcription\n    dtype: string\n  splits:\n  - name: train\n    num_bytes: 491726514.5\n    num_examples: 1868\n  download_size: 486181482\n  dataset_size: 491726514.5\nconfigs:\n- config_name: default\n  data_files:\n  - split: train\n    path: data/train-*\n---\n",
+  "ARTPARK-IISc/Vaani-transcription-part": "HTTP 401",
+  "ruchirsahni/Vaani_Gaya_tran_hin_audio": "---\ndataset_info:\n  features:\n  - name: id\n    dtype: int64\n  - name: file_name\n    dtype: string\n  - name: file_url\n    dtype: string\n  - name: metadata\n    dtype: string\n  - name: audio\n    dtype:\n      audio:\n        sampling_rate: 16000\n  - name: transcription\n    dtype: string\n  splits:\n  - name: train\n    num_bytes: 789885329.25\n    num_examples: 3798\n  download_size: 773768279\n  dataset_size: 789885329.25\nconfigs:\n- config_name: default\n  data_files:\n  - split: train\n    path: data/train-*\n---\n",
+  "nikhatbegum/Vaani-dataset": "---\ndataset_info:\n  features:\n  - name: States\n    dtype: string\n  - name: Record_Duration(Hrs)\n    dtype: string\n  - name: Speaker_Count\n    dtype: string\n  - name: Transcription_Duration\n    dtype: string\n  - name: Languages(Hrs)\n    dtype: string\n  splits:\n  - name: train\n    num_bytes: 2733.0\n    num_examples: 12\n  download_size: 5332\n  dataset_size: 2733.0\nconfigs:\n- config_name: default\n  data_files:\n  - split: train\n    path: data/train-*\n---\n",
+  "abar-uwc/vaani-andhrapradesh_anantpur-cleaned": "---\ndataset_info:\n  features:\n  - name: audio\n    dtype: audio\n  - name: language\n    dtype: string\n  - name: languagesKnown\n    dtype: string\n  - name: gender\n    dtype: string\n  - name: state\n    dtype: string\n  - name: district\n    dtype: string\n  - name: pincode\n    dtype: int64\n  - name: stay(years)\n    dtype: string\n  - name: isTranscriptionAvailable\n    dtype: string\n  - name: transcript\n    dtype: string\n  - name: referenceImage\n    dtype: string\n  - name: __index_level_0__\n    dtype: int64\n  splits:\n  - name: train\n    num_bytes: 217996498.0\n    num_examples: 790\n  download_size: 216530621\n  dataset_size: 217996498.0\nconfigs:\n- config_name: default\n  data_files:\n  - split: train\n    path: data/train-*\n---\n",
+  "abar-uwc/vaani-andhrapradesh_chittoor-cleaned": "---\ndataset_info:\n  features:\n  - name: audio\n    dtype: audio\n  - name: language\n    dtype: string\n  - name: languagesKnown\n    dtype: string\n  - name: gender\n    dtype: string\n  - name: state\n    dtype: string\n  - name: district\n    dtype: string\n  - name: pincode\n    dtype: int64\n  - name: stay(years)\n    dtype: string\n  - name: isTranscriptionAvailable\n    dtype: string\n  - name: transcript\n    dtype: string\n  - name: referenceImage\n    dtype: string\n  - name: __index_level_0__\n    dtype: int64\n  splits:\n  - name: train\n    num_bytes: 142678586.0\n    num_examples: 521\n  download_size: 141429271\n  dataset_size: 142678586.0\nconfigs:\n- config_name: default\n  data_files:\n  - split: train\n    path: data/train-*\n---\n",
+  "abar-uwc/vaani-andhrapradesh_guntur-cleaned": "---\ndataset_info:\n  features:\n  - name: audio\n    dtype: audio\n  - name: language\n    dtype: string\n  - name: languagesKnown\n    dtype: string\n  - name: gender\n    dtype: string\n  - name: state\n    dtype: string\n  - name: district\n    dtype: string\n  - name: pincode\n    dtype: int64\n  - name: stay(years)\n    dtype: string\n  - name: isTranscriptionAvailable\n    dtype: string\n  - name: transcript\n    dtype: string\n  - name: referenceImage\n    dtype: string\n  - name: __index_level_0__\n    dtype: int64\n  splits:\n  - name: train\n    num_bytes: 115874086.0\n    num_examples: 410\n  download_size: 115097020\n  dataset_size: 115874086.0\nconfigs:\n- config_name: default\n  data_files:\n  - split: train\n    path: data/train-*\n---\n"
+ }
+}
