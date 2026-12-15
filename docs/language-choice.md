@@ -4,16 +4,27 @@ Status 2026-12-15: the build session cannot open the dataset pages (Hugging Face
 not resolve here), so only search-result summaries were available. Nothing below was read from an official dataset
 card. Every row marked "unverified" must be confirmed in a Kaggle kernel or from the card before the decision.
 
-## What search results said (unverified)
+## What the dataset card says (read in a Kaggle kernel, 2026-12-15; raw file `results/language_survey.json`)
 
-| Source | Languages of interest | What was reported | Licence | Status |
-|---|---|---|---|---|
-| RESPIN-S1.0 (IISc SPIRE Lab, NeurIPS 2025 D&B) | Bhojpuri, Magahi, Maithili (nine languages in all) | read speech, 10,000+ hours total, 38+ dialects, agriculture and finance domains, crowdsourced; baselines TDNN-HMM, E-Branchformer, Whisper, wav2vec2 | not found; check card | per-language hours and speakers unverified |
-| Project Vaani (IISc/ARTPARK) | Bhojpuri, Magahi, Maithili | spontaneous speech from image prompts, 835 h transcribed over all languages | CC BY 4.0 (per listing) | per-language hours unverified |
-| SYSPIN S1.0 (IISc) | all three | TTS corpus, one speaker, 47+ h per language | CC BY 4.0 | single speaker: not usable for ASR evaluation |
-| Awadhi/Bhojpuri/Braj/Magahi corpus (CivicDataLab, AIKosh) | Bhojpuri, Magahi | about 18 h, 40 speakers | CC BY-NC-SA 4.0 | non-commercial: excluded |
-| ASRU 2023 MADASR | Bhojpuri (Magahi, Maithili in the same challenge) | Hindi IndicWhisper zero-shot on Bhojpuri dev 50.3 % WER; about 17 % after fine-tuning | challenge data | one reported number, secondary source |
-| Dialect Matters, arXiv 2601.04373 | Bhojpuri, Maithili, Magadhi | zero-shot cross-dialect ASR transfer on Vaani | n/a | tables not read |
+The Hub mirror `rimrafadii/respin-iisc` of IISc RESPIN-S1.0 (card licence: CC BY 4.0; reference repository
+saurabhk0317/respin_data_neurips25) lists, per language, the `train_clean` hours and the test utterances:
+
+| Language | `train_clean` utterances | `train_clean` hours | test utterances | dialects |
+|---|---:|---:|---:|---|
+| Bhojpuri | 694,738 | 889.61 | 2,220 | D1 to D3 |
+| Magahi | 769,679 | 1,066.30 | 2,193 | D1 to D4 |
+| Maithili | 392,739 | 552.16 | 2,172 | D1 to D4 |
+| Hindi (reference) | 574,544 | 712.61 | 2,288 | D1 to D5 |
+
+Samples carry `speaker_id`, `gender`, `age_group`, `dialect` and `domain` (agriculture or banking), so
+speaker-separated splits and group breakdowns are possible. Hours are far above the rule's minimum for all three. Caveats:
+the card is a third-party mirror (its licence statement must be checked against the IISc catalogue entry before any
+redistribution); the corpus is read speech on two domains, not conversation; `train_clean` is the filtered subset.
+
+Other sources seen in the same survey and why they are not the main source: Vaani (CC BY 4.0, gated, no
+Bhojpuri/Magahi/Maithili tag in the language list of the Hub card); IndicVoices and FLEURS (no tag for the three
+languages found in the search); a CivicDataLab corpus (CC BY-NC-SA, about 18 h, excluded earlier). Search results
+for these were not read beyond the card heads.
 
 ## Decision rule (from docs/design.md 3.1)
 
