@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import random
+import time
 from collections.abc import Callable, Sequence
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -162,11 +163,13 @@ def train(
     device: str,
     on_log: Callable[[dict[str, float]], None] | None = None,
     stop_after: int | None = None,
+    max_seconds: float | None = None,
 ) -> list[dict[str, float]]:
     """Train the LoRA parameters of `model` (already wrapped by `apply_lora`) up to `s.max_steps`.
 
     Resumes from `out_dir/ckpt` if it exists. `stop_after` ends the call after that many optimiser
-    steps in this call (used by the resume test and for time-boxed kernels)."""
+    steps in this call (used by the resume test). `max_seconds` stops cleanly when a kernel's time
+    budget is spent; the result then records fewer steps than planned."""
     seed_everything(s.seed)
     params = [p for p in model.parameters() if p.requires_grad]
     opt = torch.optim.AdamW(params, lr=s.lr, weight_decay=s.weight_decay)
@@ -177,7 +180,10 @@ def train(
     model.to(device).train()
     stream = batches(len(data), s.batch_size, s.seed, start_step=step * s.grad_accum)
     done_here = 0
+    t0 = time.monotonic()
     while step < s.max_steps and (stop_after is None or done_here < stop_after):
+        if max_seconds is not None and time.monotonic() - t0 > max_seconds:
+            break
         for g in opt.param_groups:
             g["lr"] = lr_at(step, s.max_steps, s.warmup, s.lr)
         # Dropout and augmentation draw from the global RNGs; reseeding per step makes a resumed run

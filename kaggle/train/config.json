@@ -1,0 +1,16 @@
+{
+  "name": "sft-r32-s0",
+  "init": "openai/whisper-small",
+  "language": "hindi",
+  "seeds": [0],
+  "max_steps": 1500,
+  "batch_size": 8,
+  "grad_accum": 4,
+  "lr": 0.001,
+  "warmup": 100,
+  "augment": true,
+  "lora_r": 32,
+  "train_minutes": 420,
+  "dev_sample": 500,
+  "eval_test": true
+}
