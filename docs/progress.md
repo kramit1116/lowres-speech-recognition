@@ -51,3 +51,6 @@
 
 ## 2026-12-16 smoke run (job -23) failed on a stale bundle
 - Kernel cloned an old commit (a22b9c1) because `kaggle/train` had no `dataset-metadata.json`, so the runner never re-versioned `lowres-asr-src`; the import of `lowres_asr.evaluation` failed. Added the metadata file. Resubmitted as job -25 (smoke config unchanged). Next: collect, check dev/test scores, then real config (sft-r32-s0, 1500 steps) and zero-shot (max_steps 0).
+
+## 2026-12-16 smoke run (job -25) failed on torchao; resubmitted as job -27
+- Job -25 ran the right commit: pool (27,057 utterances) and test (2,165) streamed in about 5 min, then `get_peft_model` failed: the Kaggle image has torchao 0.10 and peft needs 0.16 or newer. `run.py` now uninstalls torchao (not used) before peft is imported. Resubmitted 09:05 UTC (job -27, smoke config). Next: collect (kaggle-collect as job -28), check dev/test scores and generate paths, then real config (sft-r32-s0, 1500 steps) and zero-shot (max_steps 0).
