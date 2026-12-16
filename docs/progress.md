@@ -48,3 +48,6 @@
 - Train 39.85 h / 127 speakers (all dialect D1), dev 2.76 h / 5 speakers, test 3.12 h / 160 speakers (D1 to D4). `results/data_report.json`, `results/manifest.json`, `docs/data-card.md`. The dialect mismatch (train D1 only, test D1 to D4) is the main caveat for every later number.
 - M3 code: `augment.py` (speed, white/pink noise), `train.py` (LoRA loop, seeded batches, exact resume, time box), `evaluation.py` (clustered intervals, by group), `kaggle/train/run.py` + `config.json`. 70 tests pass locally with a tiny random Whisper.
 - A first kernel run (smoke config: 30 steps) is submitted as job -23 to shake out the Kaggle-only parts (tokenizer, streaming, generate). Next: collect it, fix what breaks, then run the real config (1500 steps, seed 0) and the zero-shot row (`max_steps: 0`).
+
+## 2026-12-16 smoke run (job -23) failed on a stale bundle
+- Kernel cloned an old commit (a22b9c1) because `kaggle/train` had no `dataset-metadata.json`, so the runner never re-versioned `lowres-asr-src`; the import of `lowres_asr.evaluation` failed. Added the metadata file. Resubmitted as job -25 (smoke config unchanged). Next: collect, check dev/test scores, then real config (sft-r32-s0, 1500 steps) and zero-shot (max_steps 0).
