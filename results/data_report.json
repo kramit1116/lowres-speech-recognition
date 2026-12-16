@@ -1,0 +1,182 @@
+{
+ "date": "2026-12-16",
+ "dataset": "rimrafadii/respin-iisc",
+ "revision": "9a211ea7445f76995f2d4786abb410033755410d",
+ "config": "mg",
+ "pool_hours": 120.0,
+ "pool_utterances": 84248,
+ "pool_speakers": 206,
+ "settings": {
+  "dev_hours": 2.0,
+  "train_hours": 40.0,
+  "per_speaker_hours": 0.4,
+  "seed": 0
+ },
+ "dropped": {
+  "test": {
+   "chars_per_second": 6
+  },
+  "train_clean": {
+   "chars_per_second": 138,
+   "duration": 4,
+   "shares_speaker_with_test": 0,
+   "shares_sentence_with_test": 0,
+   "shares_sentence_with_dev": 32563,
+   "over_budget_or_speaker_cap": 22380
+  },
+  "audio_test": {
+   "clipped": 2,
+   "silent": 20
+  },
+  "audio_dev": {},
+  "audio_train": {
+   "clipped": 2,
+   "silent": 92
+  }
+ },
+ "before_audio_filters": {
+  "train": {
+   "utterances": 27111,
+   "hours": 40.001,
+   "speakers": 127,
+   "sentences": 4138,
+   "gender": {
+    "FEMALE": 13262,
+    "MALE": 13849
+   },
+   "dialect": {
+    "D1": 27111
+   },
+   "age_group": {
+    "18-24": 8615,
+    "25-30": 7287,
+    "31-35": 2221,
+    "36-40": 2110,
+    "41-45": 1192,
+    "46-50": 2024,
+    "51-55": 1207,
+    "56-60": 936,
+    "60-100": 1519
+   }
+  },
+  "dev": {
+   "utterances": 2052,
+   "hours": 2.758,
+   "speakers": 5,
+   "sentences": 1689,
+   "gender": {
+    "FEMALE": 1182,
+    "MALE": 870
+   },
+   "dialect": {
+    "D1": 2052
+   },
+   "age_group": {
+    "18-24": 848,
+    "25-30": 492,
+    "46-50": 475,
+    "51-55": 237
+   }
+  },
+  "test": {
+   "utterances": 2187,
+   "hours": 3.154,
+   "speakers": 160,
+   "sentences": 639,
+   "gender": {
+    "FEMALE": 1118,
+    "MALE": 1069
+   },
+   "dialect": {
+    "D1": 570,
+    "D2": 574,
+    "D3": 541,
+    "D4": 502
+   },
+   "age_group": {
+    "18-24": 988,
+    "25-30": 516,
+    "31-35": 287,
+    "36-40": 96,
+    "41-45": 71,
+    "46-50": 58,
+    "51-55": 69,
+    "56-60": 51,
+    "60-100": 51
+   }
+  }
+ },
+ "final": {
+  "train": {
+   "utterances": 27017,
+   "hours": 39.853,
+   "speakers": 127,
+   "sentences": 4137,
+   "gender": {
+    "FEMALE": 13169,
+    "MALE": 13848
+   },
+   "dialect": {
+    "D1": 27017
+   },
+   "age_group": {
+    "18-24": 8613,
+    "25-30": 7279,
+    "31-35": 2221,
+    "36-40": 2108,
+    "41-45": 1192,
+    "46-50": 2024,
+    "51-55": 1207,
+    "56-60": 854,
+    "60-100": 1519
+   }
+  },
+  "dev": {
+   "utterances": 2052,
+   "hours": 2.758,
+   "speakers": 5,
+   "sentences": 1689,
+   "gender": {
+    "FEMALE": 1182,
+    "MALE": 870
+   },
+   "dialect": {
+    "D1": 2052
+   },
+   "age_group": {
+    "18-24": 848,
+    "25-30": 492,
+    "46-50": 475,
+    "51-55": 237
+   }
+  },
+  "test": {
+   "utterances": 2165,
+   "hours": 3.119,
+   "speakers": 160,
+   "sentences": 635,
+   "gender": {
+    "FEMALE": 1101,
+    "MALE": 1064
+   },
+   "dialect": {
+    "D1": 570,
+    "D2": 574,
+    "D3": 539,
+    "D4": 482
+   },
+   "age_group": {
+    "18-24": 973,
+    "25-30": 516,
+    "31-35": 282,
+    "36-40": 96,
+    "41-45": 71,
+    "46-50": 56,
+    "51-55": 69,
+    "56-60": 51,
+    "60-100": 51
+   }
+  }
+ },
+ "manifest_sha256": "b2afba71af99bcac7356b626c1f3dca9b2cdd9b08c5c1fc3c787838a50c6ab3c"
+}
