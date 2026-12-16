@@ -68,3 +68,21 @@ def test_plan_is_deterministic_and_audio_filter_applies() -> None:
     c = apply_audio_filters(a, {"train": {drop: "silent"}})
     assert drop not in {r.idx for r in c.train}
     assert c.dropped["audio_train"] == {"silent": 1}
+
+
+def test_shared_prompt_pool_still_gives_dev_and_train() -> None:
+    # Every speaker reads from the same 300 prompts: the speaker-sentence graph is one component.
+    # Regression: the first real Magahi run put all 120 h into dev and none into train.
+    rng = random.Random(7)
+    prompts = [" ".join(rng.choices(WORDS, k=9)) + f" {i}" for i in range(300)]
+    train = [
+        Row(s * 100 + j, f"spk{s}", rng.choice(prompts), 5.0, "F", "D1", "18-30")
+        for s in range(40)
+        for j in range(100)
+    ]
+    plan = build_plan([], train, dev_hours=0.3, train_hours=2.0, per_speaker_hours=0.1)
+    assert 0.3 <= sum(r.duration for r in plan.dev) / 3600 < 0.3 + 0.2
+    assert plan.train
+    assert {r.speaker for r in plan.dev}.isdisjoint({r.speaker for r in plan.train})
+    assert {r.text for r in plan.dev}.isdisjoint({r.text for r in plan.train})
+    assert plan.dropped["train_clean"]["shares_sentence_with_dev"] > 0

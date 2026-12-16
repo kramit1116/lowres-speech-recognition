@@ -82,6 +82,47 @@ def make_splits(
     return out
 
 
+def make_speaker_splits(
+    utts: Sequence[Utt],
+    dev_hours: float,
+    seed: int = 0,
+) -> tuple[list[Utt], list[Utt], int]:
+    """Hold out whole speakers for dev, then drop every other row whose sentence is in dev.
+
+    Read-speech corpora where every speaker reads from one shared prompt pool form a single
+    connected component, so `make_splits` cannot divide them. Here dev gets random speakers
+    until it reaches ``dev_hours`` (overshoot is at most one speaker). Rows of the other
+    speakers that carry a dev sentence are removed, so dev shares no speaker and no sentence
+    with train. Returns (dev, train, number of train rows removed for sharing a sentence).
+    """
+    by_spk: dict[str, list[Utt]] = {}
+    for u in utts:
+        by_spk.setdefault(u.speaker, []).append(u)
+    speakers = sorted(by_spk)
+    random.Random(seed).shuffle(speakers)
+    dev: list[Utt] = []
+    got = 0.0
+    chosen: set[str] = set()
+    for s in speakers:
+        if got >= dev_hours * 3600:
+            break
+        chosen.add(s)
+        dev.extend(by_spk[s])
+        got += sum(u.duration for u in by_spk[s])
+    dev_txt = {normalize(u.text) for u in dev}
+    train: list[Utt] = []
+    removed = 0
+    for s in speakers:
+        if s in chosen:
+            continue
+        for u in by_spk[s]:
+            if normalize(u.text) in dev_txt:
+                removed += 1
+            else:
+                train.append(u)
+    return dev, train, removed
+
+
 def leaks(splits: dict[str, list[Utt]]) -> dict[str, set[str]]:
     """Speakers and normalised sentences found in more than one split (empty means clean)."""
     seen_spk: dict[str, str] = {}

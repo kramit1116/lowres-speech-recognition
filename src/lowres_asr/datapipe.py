@@ -9,7 +9,8 @@ Order of operations (each step's count goes into the data card):
 1. text and duration filters (`filters.text_reason`) on every row of every split;
 2. leak removal: train rows whose speaker or normalised sentence is in the test split are dropped,
    so the official test split stays frozen and shares nothing with dev or train;
-3. dev is carved from the remaining rows by speaker-sentence components (`splits.make_splits`);
+3. dev is whole held-out speakers (`splits.make_speaker_splits`); other rows with a dev sentence are
+   dropped (a shared prompt pool makes the speaker-sentence graph one component);
 4. train is the rest, thinned to a budget with a per-speaker cap so that no few speakers dominate.
 """
 
@@ -24,7 +25,7 @@ from typing import Any
 
 from .filters import DEFAULT, Limits, count_reasons, text_reason
 from .normalize import normalize
-from .splits import Utt, leaks, make_splits
+from .splits import Utt, leaks, make_speaker_splits
 
 
 @dataclass(frozen=True)
@@ -100,9 +101,10 @@ def build_plan(
     dropped["train_clean"]["shares_sentence_with_test"] = n_txt
 
     by_uid = {f"t:{r.idx}": r for r in kept}
-    parts = make_splits(_utts(kept, "t"), {"dev": dev_hours}, seed=seed)
-    dev = [by_uid[u.uid] for u in parts["dev"]]
-    rest = [by_uid[u.uid] for u in parts["train"]]
+    dev_u, rest_u, n_dev_txt = make_speaker_splits(_utts(kept, "t"), dev_hours, seed=seed)
+    dev = [by_uid[u.uid] for u in dev_u]
+    rest = [by_uid[u.uid] for u in rest_u]
+    dropped["train_clean"]["shares_sentence_with_dev"] = n_dev_txt
 
     # Thin the training pool: shuffle speakers, cap hours per speaker, stop at the budget.
     rng = random.Random(seed)
