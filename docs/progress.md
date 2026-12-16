@@ -34,3 +34,8 @@
 ## 2026-12-16 zero-shot result in (job -17), language chosen
 - Zero-shot numbers collected (`results/zero_shot_candidates.json`). Magahi chosen (tie with Maithili on WER, more hours); docs/language-choice.md finalised. M1 done.
 - Next: M2 data kernel for Magahi (splits, filters, normalisation, data card).
+
+## 2026-12-16 data kernel submitted (job -19)
+- `lowres_asr.datapipe` (plan from metadata: text filters, leak removal against the frozen test split, dev by speaker-sentence components, train thinned with a per-speaker cap) and `kaggle/data/run.py` (streams RESPIN Magahi, audio filters, writes `data_report.json` and `manifest.json`). 8 new tests.
+- Found and fixed: the `data/` ignore rule hid `kaggle/data` (first submit failed on a missing folder).
+- Pool is the first 120 h of `train_clean` in stream order (audio is only reachable by streaming); the report lists how many speakers that holds. Next: collect kernel lowres-asr-data, save `results/data_report.json`, write docs/data-card.md and docs/data.md, then M3 training kernel.
