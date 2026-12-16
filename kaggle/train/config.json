@@ -1,16 +1,18 @@
 {
-  "name": "sft-r32-s0",
+  "name": "smoke",
   "init": "openai/whisper-small",
   "language": "hindi",
-  "seeds": [0],
-  "max_steps": 1500,
+  "seeds": [
+    0
+  ],
+  "max_steps": 30,
   "batch_size": 8,
   "grad_accum": 4,
   "lr": 0.001,
-  "warmup": 100,
+  "warmup": 5,
   "augment": true,
   "lora_r": 32,
-  "train_minutes": 420,
-  "dev_sample": 500,
+  "train_minutes": 20,
+  "dev_sample": 40,
   "eval_test": true
 }
