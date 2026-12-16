@@ -43,3 +43,8 @@
 ## 2026-12-16 data kernel first run: empty train split, fixed (job -20, resubmitted as job -21)
 - Result of job -19: train 0 utterances, dev 119 h. Cause: in a read-speech corpus where all 206 speakers share 5,839 prompts the speaker-sentence graph is one connected component, so `make_splits` gave the whole component to dev. Test split was fine (3.12 h, 160 speakers, 4 dialects). The raw report is not saved in results/ because it is wrong.
 - Fix: `splits.make_speaker_splits` (whole held-out speakers for dev, then drop other rows carrying a dev sentence), regression test with a shared prompt pool. Resubmitted 05:57 UTC. Next: collect lowres-asr-data (kaggle-collect as job -22), save results/data_report.json + manifest.json, check train hours and dev sentences removed, write docs/data-card.md, then M3.
+
+## 2026-12-16 data kernel collected (job -22): M2 done; M3 code written
+- Train 39.85 h / 127 speakers (all dialect D1), dev 2.76 h / 5 speakers, test 3.12 h / 160 speakers (D1 to D4). `results/data_report.json`, `results/manifest.json`, `docs/data-card.md`. The dialect mismatch (train D1 only, test D1 to D4) is the main caveat for every later number.
+- M3 code: `augment.py` (speed, white/pink noise), `train.py` (LoRA loop, seeded batches, exact resume, time box), `evaluation.py` (clustered intervals, by group), `kaggle/train/run.py` + `config.json`. 70 tests pass locally with a tiny random Whisper.
+- A first kernel run (smoke config: 30 steps) is submitted as job -23 to shake out the Kaggle-only parts (tokenizer, streaming, generate). Next: collect it, fix what breaks, then run the real config (1500 steps, seed 0) and the zero-shot row (`max_steps: 0`).
