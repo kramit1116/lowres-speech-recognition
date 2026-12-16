@@ -74,6 +74,9 @@ def main() -> int:
     subprocess.run(
         [sys.executable, "-m", "pip", "install", "-q", "-e", "/kaggle/working/src"], check=True
     )
+    # The image ships torchao 0.10, which peft (needs >= 0.16) refuses to import next to LoRA layers.
+    # We do not use torchao, so remove it before peft is imported.
+    subprocess.run([sys.executable, "-m", "pip", "uninstall", "-y", "-q", "torchao"], check=False)
     sys.path.insert(0, "/kaggle/working/src/src")
     import numpy as np
     import torch
