@@ -27,3 +27,6 @@
 ## 2026-12-16 recording tool, waiting for a GPU slot
 - Done while both Kaggle GPU slots were held by other projects: `lowres_asr.recorder` (consent-gated store, withdrawal deletes audio, stdlib HTTP server, recording page), 7 tests. Run: `python -m lowres_asr.recorder.server --prompts prompts.json`.
 - Next: resubmit the zero-shot kernel when a slot is free, then the data kernel. Still to write: README section on the recorder, data card.
+
+## 2026-12-16 zero-shot kernel submitted a fourth time (job -16)
+- Kernel lowres-asr-zeroshot with the import-path fix, submitted 04:15 UTC. Collect with kaggle-collect as job -17; save `results/zero_shot_candidates.json`, finalise `docs/language-choice.md`, then the data kernel.
