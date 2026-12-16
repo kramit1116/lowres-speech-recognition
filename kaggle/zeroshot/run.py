@@ -150,9 +150,15 @@ def main() -> int:
     subprocess.run(
         [sys.executable, "-m", "pip", "install", "-q", "-e", "/kaggle/working/src"], check=True
     )
+    # An editable install is not visible to this running process: the first three runs failed with
+    # "No module named lowres_asr" only after the audio was transcribed. Put the source on the path
+    # and fail now.
+    sys.path.insert(0, "/kaggle/working/src/src")
     import torch
     from datasets import Audio, load_dataset
     from transformers import WhisperForConditionalGeneration, WhisperProcessor
+
+    from lowres_asr import metrics, normalize  # noqa: F401
 
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     proc = WhisperProcessor.from_pretrained(MODEL)
