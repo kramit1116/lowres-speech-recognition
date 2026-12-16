@@ -11,6 +11,7 @@ license = { text = "MIT" }
 dependencies = ["numpy>=1.26"]
 
 [project.optional-dependencies]
+ml = ["torch>=2.4", "transformers>=4.45", "peft>=0.13", "accelerate>=1.0", "safetensors"]
 dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10", "jiwer>=3.0"]
 
 [tool.setuptools.packages.find]
@@ -36,5 +37,6 @@ pythonpath = ["kaggle/survey"]
 addopts = "-q"
 
 [[tool.mypy.overrides]]
-module = ["datasets", "datasets.*", "transformers", "transformers.*", "torch", "torch.*", "huggingface_hub", "huggingface_hub.*"]
+module = ["datasets", "datasets.*", "transformers", "transformers.*", "torch", "torch.*", "huggingface_hub", "huggingface_hub.*", "peft", "peft.*"]
 ignore_missing_imports = true
+follow_imports = "skip"
