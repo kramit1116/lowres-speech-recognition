@@ -26,7 +26,8 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 [tool.mypy]
 strict = true
 python_version = "3.12"
-files = ["src", "tests", "kaggle"]
+files = ["src", "tests", "kaggle/survey", "kaggle/zeroshot"]
+exclude = ["kaggle/data/"]
 mypy_path = "kaggle/survey"
 
 [tool.pytest.ini_options]
@@ -35,5 +36,5 @@ pythonpath = ["kaggle/survey"]
 addopts = "-q"
 
 [[tool.mypy.overrides]]
-module = ["datasets", "datasets.*", "transformers", "transformers.*", "torch", "torch.*"]
+module = ["datasets", "datasets.*", "transformers", "transformers.*", "torch", "torch.*", "huggingface_hub", "huggingface_hub.*"]
 ignore_missing_imports = true
