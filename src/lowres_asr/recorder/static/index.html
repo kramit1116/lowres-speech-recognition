@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice recording</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1f21;--mut:#5a5f66;--ln:#d9d6ce;--ac:#1f5f4a;--er:#a3271f}
+@media(prefers-color-scheme:dark){:root{--bg:#17181a;--fg:#ececea;--mut:#a3a7ad;--ln:#34373b;--ac:#6cc3a4;--er:#ff8a80}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:34rem;margin:0 auto;padding:1.5rem 1rem 4rem}
+h1{font-size:1.4rem;margin:0 0 .5rem}
+.consent{border:1px solid var(--ln);padding:1rem;border-radius:6px}
+label{display:block;margin:.75rem 0 .25rem}
+input,select,button{font:inherit;padding:.5rem .6rem;border:1px solid var(--ln);border-radius:6px;background:var(--bg);color:var(--fg)}
+button{background:var(--ac);color:var(--bg);border-color:var(--ac);cursor:pointer;margin:.5rem .5rem 0 0}
+button.plain{background:transparent;color:var(--fg);border-color:var(--ln)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.prompt{font-size:1.5rem;margin:1rem 0;min-height:3rem}
+.mut{color:var(--mut)}#msg{min-height:1.5rem}#msg.err{color:var(--er)}
+[hidden]{display:none}
+</style></head><body><main>
+<h1>Voice recording</h1>
+<section id="consent" class="consent">
+<p id="ctext" class="mut">Loading…</p>
+<label for="age">Age group</label>
+<select id="age"><option>under 18</option><option>18-30</option><option>31-50</option><option>over 50</option></select>
+<label for="gender">Gender</label>
+<select id="gender"><option>female</option><option>male</option><option>other / prefer not to say</option></select>
+<label for="region">Home district or region (optional)</label>
+<input id="region" autocomplete="off">
+<label><input type="checkbox" id="agree"> I have read this and agree.</label>
+<button id="start" disabled>Start recording</button>
+</section>
+<section id="rec" hidden>
+<p class="mut" id="count"></p>
+<p class="prompt" id="prompt" lang=""></p>
+<button id="rbtn">Record</button><button id="next" class="plain" disabled>Next sentence</button>
+<p><button id="wd" class="plain">Withdraw and delete my recordings</button></p>
+</section>
+<p id="msg" role="status" aria-live="polite"></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);let speaker=null,prompts=[],i=0,rec=null,chunks=[],ctx=null,src=null,proc=null,stream=null;
+const say=(t,e)=>{$("msg").textContent=t;$("msg").className=e?"err":""};
+fetch("/api/prompts").then(r=>r.json()).then(d=>{$("ctext").textContent=d.consent_text;prompts=d.prompts;$("agree").onchange=()=>$("start").disabled=!$("agree").checked}).catch(()=>say("Could not load prompts.",1));
+$("start").onclick=async()=>{const r=await fetch("/api/consent",{method:"POST",body:JSON.stringify({agreed:true,age_group:$("age").value,gender:$("gender").value,region:$("region").value})});
+ if(!r.ok){say("Consent was not saved.",1);return}speaker=(await r.json()).speaker_id;$("consent").hidden=true;$("rec").hidden=false;show();say("")};
+function show(){if(i>=prompts.length){$("prompt").textContent="Thank you. All sentences are recorded.";$("rbtn").disabled=true;$("next").disabled=true;return}
+ $("count").textContent=`Sentence ${i+1} of ${prompts.length}`;$("prompt").textContent=prompts[i].text;$("next").disabled=true}
+function wav(f,rate){const n=f.reduce((a,b)=>a+b.length,0),b=new DataView(new ArrayBuffer(44+n*2));const w=(o,s)=>[...s].forEach((c,k)=>b.setUint8(o+k,c.charCodeAt(0)));
+ w(0,"RIFF");b.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,rate,true);b.setUint32(28,rate*2,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,"data");b.setUint32(40,n*2,true);
+ let o=44;for(const c of f)for(const x of c){b.setInt16(o,Math.max(-1,Math.min(1,x))*32767,true);o+=2}return b.buffer}
+$("rbtn").onclick=async()=>{if(rec){rec=null;proc.disconnect();src.disconnect();stream.getTracks().forEach(t=>t.stop());
+  const r=await fetch("/api/record/"+prompts[i].id,{method:"POST",headers:{"X-Speaker":speaker},body:wav(chunks,ctx.sampleRate)});
+  if(r.ok){say("Saved.");$("next").disabled=false}else say("Not saved: "+(await r.json()).error,1);$("rbtn").textContent="Record again";return}
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch{say("Microphone not available.",1);return}
+ ctx=new AudioContext();src=ctx.createMediaStreamSource(stream);proc=ctx.createScriptProcessor(4096,1,1);chunks=[];
+ proc.onaudioprocess=e=>chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));src.connect(proc);proc.connect(ctx.destination);rec=true;$("rbtn").textContent="Stop";say("Recording…")};
+$("next").onclick=()=>{i++;$("rbtn").textContent="Record";show();say("")};
+$("wd").onclick=async()=>{const r=await fetch("/api/withdraw",{method:"POST",body:JSON.stringify({speaker_id:speaker})});
+ if(r.ok){$("rec").hidden=true;say("Your recordings were deleted. Thank you for considering it.")}else say("Could not withdraw.",1)};
+</script></body></html>
