@@ -23,3 +23,7 @@
 
 ## 2026-12-16 zero-shot kernel, third run collected (job -15): still no number
 - All four languages failed with `No module named 'lowres_asr'` after about 200 s each (audio streamed, 300 utterances transcribed, then scoring imported the package). Cause: `pip install -e` in the running process is not importable. Fix: `sys.path.insert(0, "/kaggle/working/src/src")` and import `lowres_asr` right after the clone, before any model or data work (checked here with a fresh clone). Resubmit when a GPU slot is free (defect-inspection-service and small-model-training kernels held both on 2026-12-16 01:15 UTC).
+
+## 2026-12-16 recording tool, waiting for a GPU slot
+- Done while both Kaggle GPU slots were held by other projects: `lowres_asr.recorder` (consent-gated store, withdrawal deletes audio, stdlib HTTP server, recording page), 7 tests. Run: `python -m lowres_asr.recorder.server --prompts prompts.json`.
+- Next: resubmit the zero-shot kernel when a slot is free, then the data kernel. Still to write: README section on the recorder, data card.
