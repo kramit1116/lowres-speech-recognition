@@ -39,3 +39,7 @@
 - `lowres_asr.datapipe` (plan from metadata: text filters, leak removal against the frozen test split, dev by speaker-sentence components, train thinned with a per-speaker cap) and `kaggle/data/run.py` (streams RESPIN Magahi, audio filters, writes `data_report.json` and `manifest.json`). 8 new tests.
 - Found and fixed: the `data/` ignore rule hid `kaggle/data` (first submit failed on a missing folder).
 - Pool is the first 120 h of `train_clean` in stream order (audio is only reachable by streaming); the report lists how many speakers that holds. Next: collect kernel lowres-asr-data, save `results/data_report.json`, write docs/data-card.md and docs/data.md, then M3 training kernel.
+
+## 2026-12-16 data kernel first run: empty train split, fixed (job -20, resubmitted as job -21)
+- Result of job -19: train 0 utterances, dev 119 h. Cause: in a read-speech corpus where all 206 speakers share 5,839 prompts the speaker-sentence graph is one connected component, so `make_splits` gave the whole component to dev. Test split was fine (3.12 h, 160 speakers, 4 dialects). The raw report is not saved in results/ because it is wrong.
+- Fix: `splits.make_speaker_splits` (whole held-out speakers for dev, then drop other rows carrying a dev sentence), regression test with a shared prompt pool. Resubmitted 05:57 UTC. Next: collect lowres-asr-data (kaggle-collect as job -22), save results/data_report.json + manifest.json, check train hours and dev sentences removed, write docs/data-card.md, then M3.
