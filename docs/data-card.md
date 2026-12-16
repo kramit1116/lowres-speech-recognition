@@ -23,7 +23,7 @@ their own sha256; no audio and no text is in this repository.
 Rules (tests in `tests/test_splits.py`, `tests/test_datapipe.py`):
 
 1. Test is the corpus's own test split, frozen before any training. No train or dev speaker appears in it and
-   no train or dev sentence equals a test sentence (0 rows dropped for either reason, because the source splits were already disjoint).
+   no train or dev sentence equals a test sentence (0 rows had to be dropped for either reason).
 2. Dev is made of whole held-out speakers; every other row carrying a dev sentence was removed from train
    (32,563 rows). All 206 speakers read from the same 5,839 prompts, so a speaker-only split would leak text.
 3. Train is thinned to 40 h with a cap of 0.4 h per speaker (22,380 rows dropped for budget or cap), seed 0.
