@@ -54,3 +54,7 @@
 
 ## 2026-12-16 smoke run (job -25) failed on torchao; resubmitted as job -27
 - Job -25 ran the right commit: pool (27,057 utterances) and test (2,165) streamed in about 5 min, then `get_peft_model` failed: the Kaggle image has torchao 0.10 and peft needs 0.16 or newer. `run.py` now uninstalls torchao (not used) before peft is imported. Resubmitted 09:05 UTC (job -27, smoke config). Next: collect (kaggle-collect as job -28), check dev/test scores and generate paths, then real config (sft-r32-s0, 1500 steps) and zero-shot (max_steps 0).
+
+## 2026-12-16 smoke run (job -27) passed
+- Pool, test, LoRA training, generation and scoring all work on Kaggle (30 steps, 809 s). Smoke scores (pipeline check only, not a result): dev WER 0.450 (40 utts), test WER 0.520 / CER 0.199 with Hindi init. Raw files in results/smoke_2026-12-16/.
+- Real config sft-r32-s0 (1500 steps, 240 min box, dev sample 400) committed and submitted; zero-shot (max_steps 0) goes next when a GPU slot is free.
