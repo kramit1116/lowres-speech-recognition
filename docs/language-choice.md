@@ -1,6 +1,6 @@
-# Language choice (M1) - PROVISIONAL, not yet decided
+# Language choice (M1) - decided: Magahi
 
-Status 2026-12-15: the build session cannot open the dataset pages (Hugging Face, AIKosh, Vaani and IISc hosts do
+History (the first draft was provisional): the build session cannot open the dataset pages (Hugging Face, AIKosh, Vaani and IISc hosts do
 not resolve here), so only search-result summaries were available. Nothing below was read from an official dataset
 card. Every row marked "unverified" must be confirmed in a Kaggle kernel or from the card before the decision.
 
@@ -31,15 +31,36 @@ for these were not read beyond the card heads.
 Enough clean, speaker-labelled, openly licensed hours for a test set of about 2 h and a training set ten times larger;
 among those, the worst zero-shot error; ties to better demographic labels.
 
+## Zero-shot result (Kaggle kernel lowres-asr-zeroshot, 2026-12-16; raw file `results/zero_shot_candidates.json`)
+
+Whisper small, Hindi language token, 300 random test utterances per language from RESPIN-S1.0 (about 3 h each),
+normalised text, 95% speaker-clustered bootstrap intervals.
+
+| Language | test speakers | WER (normalised) | 95% interval | CER (normalised) | 95% interval |
+|---|---:|---:|---|---:|---|
+| Bhojpuri | 120 | 0.759 | 0.691 to 0.839 | 0.346 | 0.291 to 0.404 |
+| Magahi | 160 | 0.960 | 0.853 to 1.092 | 0.530 | 0.449 to 0.625 |
+| Maithili | 160 | 0.969 | 0.893 to 1.056 | 0.484 | 0.427 to 0.550 |
+| Hindi (reference) | 201 | 0.779 | 0.664 to 0.905 | 0.469 | 0.393 to 0.554 |
+
+Reading it: Magahi and Maithili are clearly worse than Bhojpuri and Hindi (WER near 1, so the output is mostly wrong).
+Magahi and Maithili are not separable: their WER intervals overlap almost completely and the CER intervals overlap too.
+Hindi WER being above Bhojpuri's is a caveat of this sample (300 utterances, read domain text, one decoding setting),
+not evidence that Whisper is worse at Hindi.
+
 ## Decision
 
-Not made. RESPIN (read speech, dialect labels, speakers) is the likeliest main source for all three; the choice
-among the three then depends on per-language hours and zero-shot WER, which need the dataset cards and a Kaggle
-sample run. Do not start data work (M2) until this file has a real table and a stated decision.
+Magahi. The rule says the worst zero-shot error, then ties to the better labels and data. Magahi and Maithili tie on
+error. Both have speaker, gender, age group and four dialect labels in the test split and 160 test speakers. Magahi has
+about twice the training data (1,066 h against 552 h), which leaves room for the ten-times-larger training set and
+for a data-size ablation, so Magahi is chosen. Bhojpuri is rejected because Whisper already does comparatively well
+on it. Maithili is the fallback if Magahi data turns out to be broken.
+
+Licence: CC BY 4.0 on the Hub mirror card; to be checked against the IISc catalogue entry before any redistribution
+(no audio is redistributed in this repo).
+
+Limits of this decision: one model size, 300 utterances per language, intervals that overlap for the final two.
 
 ## Next step
 
-A Kaggle kernel `kaggle/language_survey` that downloads the cards and a small sample per language (about 200
-utterances), prints hours, speakers and licence fields, and runs Whisper small zero-shot with the Hindi token,
-writing `results/zero_shot_candidates.json`. The session cannot test downloads, so it must be tried on CPU against
-synthetic input first and its output read before this file is finalised.
+M2 data kernel for Magahi: speaker-separated splits, quality filters, normalisation, data card.

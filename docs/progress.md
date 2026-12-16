@@ -30,3 +30,7 @@
 
 ## 2026-12-16 zero-shot kernel submitted a fourth time (job -16)
 - Kernel lowres-asr-zeroshot with the import-path fix, submitted 04:15 UTC. Collect with kaggle-collect as job -17; save `results/zero_shot_candidates.json`, finalise `docs/language-choice.md`, then the data kernel.
+
+## 2026-12-16 zero-shot result in (job -17), language chosen
+- Zero-shot numbers collected (`results/zero_shot_candidates.json`). Magahi chosen (tie with Maithili on WER, more hours); docs/language-choice.md finalised. M1 done.
+- Next: M2 data kernel for Magahi (splits, filters, normalisation, data card).
