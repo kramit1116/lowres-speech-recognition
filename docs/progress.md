@@ -20,3 +20,6 @@
   the train splits too (hundreds of hours). The kernel now streams the test split only (two passes: metadata columns for the counts,
   then audio of the 300 sampled utterances). Test: the streaming path gives the same answer as the in-memory path.
 - Resubmitted via job -14. Next: collect it, save `results/zero_shot_candidates.json`, finalise `docs/language-choice.md`.
+
+## 2026-12-16 zero-shot kernel, third run collected (job -15): still no number
+- All four languages failed with `No module named 'lowres_asr'` after about 200 s each (audio streamed, 300 utterances transcribed, then scoring imported the package). Cause: `pip install -e` in the running process is not importable. Fix: `sys.path.insert(0, "/kaggle/working/src/src")` and import `lowres_asr` right after the clone, before any model or data work (checked here with a fresh clone). Resubmit when a GPU slot is free (defect-inspection-service and small-model-training kernels held both on 2026-12-16 01:15 UTC).
