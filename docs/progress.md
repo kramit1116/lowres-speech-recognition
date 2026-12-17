@@ -58,3 +58,10 @@
 ## 2026-12-16 smoke run (job -27) passed
 - Pool, test, LoRA training, generation and scoring all work on Kaggle (30 steps, 809 s). Smoke scores (pipeline check only, not a result): dev WER 0.450 (40 utts), test WER 0.520 / CER 0.199 with Hindi init. Raw files in results/smoke_2026-12-16/.
 - Real config sft-r32-s0 (1500 steps, 240 min box, dev sample 400) committed and submitted; zero-shot (max_steps 0) goes next when a GPU slot is free.
+
+## 2026-12-17 real run sft-r32-s0 collected (job -30)
+- Whisper-small, LoRA r32, Hindi language token, 1,500 steps (8,446 s on a T4), augmentation on, seed 0, one seed. Raw: `results/sft-r32-s0_2026-12-16/`.
+- Dev (400 utts, 5 speakers): WER 0.2255 (0.195 to 0.2585), CER 0.0889. Test (2,165 utts, 160 speakers): WER 0.3583 (0.3387 to 0.3802), CER 0.1373 (0.1281 to 0.1477).
+- By dialect, test WER: D1 0.232 (the only training dialect), D2 0.314, D3 0.374, D4 0.581. The gap to D4 is the main finding so far. By gender 0.354 (F) vs 0.362 (M); old age bands have few speakers.
+- Training loss ends near 0.04 while dev WER is 0.23: strong fitting of one dialect; no overfitting check beyond dev yet.
+- Next: zero-shot row (config set to max_steps 0, job -31), then the non-Hindi-token init comparison, error analysis, model card, CPU demo, latency, README.
