@@ -10,13 +10,13 @@ not tested for seed variance.
   dominate: the model hears the right word but writes another form.
 - The most frequent substitutions are spelling variants of the same word, not mishearings:
   `हइ` read as `हई` (232 times), `हय`→`हई` (65), `मे`→`में` (58), `हई`→`हइ` (51), `की`→`कि` (46).
-  The corpus writes the copula and the locative in several ways across annotators, so part of the WER is annotation
-  noise that no model can predict from audio. We did not collapse these variants, because that would be a decision about
+  The references spell the copula and the locative in several ways (we did not check whether this is by annotator or by
+  dialect), so part of the WER is spelling variation that audio alone cannot decide. We did not collapse these variants, because that would be a decision about
   the language that native speakers should make; the CER (0.137) is the more forgiving figure.
 - The error rate rises with distance from the training dialect: substitution share 19.8 % in D1 (the only training
   dialect), 27.3 % in D2, 31.6 % in D3 and 47.5 % in D4. D4 also has the most deletions and insertions (5.3 % / 5.2 %).
-  The worst utterances are all D4: the model writes Hindi or Bhojpuri-like forms (`बलवाह माटित`→`बलुआ माटी`) and
-  sometimes repeats a made-up word until the length limit.
+  The worst utterances are all D4: the model writes closer-to-Hindi forms (`बलवाह माटित`→`बलुआ माटी`) and
+  on at least one utterance repeats one word until the length limit.
 
 ## Zero-shot (Whisper-small, Hindi language token)
 
