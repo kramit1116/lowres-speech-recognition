@@ -1,0 +1,421 @@
+{
+ "name": "zeroshot-hindi-token",
+ "seed": 0,
+ "config": {
+  "name": "zeroshot-hindi-token",
+  "init": "openai/whisper-small",
+  "language": "hindi",
+  "seeds": [
+   0
+  ],
+  "max_steps": 0,
+  "batch_size": 8,
+  "grad_accum": 4,
+  "lr": 0.001,
+  "warmup": 5,
+  "augment": true,
+  "lora_r": 32,
+  "train_minutes": 240,
+  "dev_sample": 400,
+  "eval_test": true
+ },
+ "device": "cuda",
+ "date": "2026-12-17",
+ "manifest": {
+  "train": "7c3206fa422ca83aaddf66995aa9026749f629dded3ab1688f0c7cf7bbdf10cb",
+  "dev": "2d4a1db75c9a2da83e760e9eff19b30a86d484841974b22933af64536693b887",
+  "test": "5314957e400873751806f6e4684f48152a29ef037b491d64aa6f983d375224b1"
+ },
+ "history": [],
+ "dev": {
+  "n_utterances": 400,
+  "n_speakers": 5,
+  "normalised": {
+   "wer": {
+    "point": 0.9041,
+    "low": 0.7519,
+    "high": 1.0691
+   },
+   "cer": {
+    "point": 0.5098,
+    "low": 0.3498,
+    "high": 0.6729
+   }
+  },
+  "raw": {
+   "wer": {
+    "point": 0.9024,
+    "low": 0.7614,
+    "high": 1.0526
+   },
+   "cer": {
+    "point": 0.5207,
+    "low": 0.3648,
+    "high": 0.6787
+   }
+  },
+  "by_group": {
+   "dialect=D1": {
+    "n_utterances": 400,
+    "n_speakers": 5,
+    "too_small": true,
+    "wer_point": 0.9041
+   },
+   "gender=FEMALE": {
+    "n_utterances": 238,
+    "n_speakers": 3,
+    "too_small": true,
+    "wer_point": 0.9518
+   },
+   "gender=MALE": {
+    "n_utterances": 162,
+    "n_speakers": 2,
+    "too_small": true,
+    "wer_point": 0.8346
+   },
+   "age_group=18-24": {
+    "n_utterances": 162,
+    "n_speakers": 2,
+    "too_small": true,
+    "wer_point": 0.901
+   },
+   "age_group=25-30": {
+    "n_utterances": 87,
+    "n_speakers": 1,
+    "too_small": true,
+    "wer_point": 0.6563
+   },
+   "age_group=46-50": {
+    "n_utterances": 102,
+    "n_speakers": 1,
+    "too_small": true,
+    "wer_point": 1.0291
+   },
+   "age_group=51-55": {
+    "n_utterances": 49,
+    "n_speakers": 1,
+    "too_small": true,
+    "wer_point": 1.1343
+   }
+  }
+ },
+ "test": {
+  "n_utterances": 2165,
+  "n_speakers": 160,
+  "normalised": {
+   "wer": {
+    "point": 0.9247,
+    "low": 0.8809,
+    "high": 0.9761
+   },
+   "cer": {
+    "point": 0.4957,
+    "low": 0.4608,
+    "high": 0.5371
+   }
+  },
+  "raw": {
+   "wer": {
+    "point": 0.9283,
+    "low": 0.8864,
+    "high": 0.978
+   },
+   "cer": {
+    "point": 0.5095,
+    "low": 0.4752,
+    "high": 0.5497
+   }
+  },
+  "by_group": {
+   "dialect=D1": {
+    "n_utterances": 570,
+    "n_speakers": 40,
+    "normalised": {
+     "wer": {
+      "point": 0.9289,
+      "low": 0.8437,
+      "high": 1.0339
+     },
+     "cer": {
+      "point": 0.5175,
+      "low": 0.4499,
+      "high": 0.6039
+     }
+    },
+    "raw": {
+     "wer": {
+      "point": 0.9296,
+      "low": 0.85,
+      "high": 1.0293
+     },
+     "cer": {
+      "point": 0.5276,
+      "low": 0.4617,
+      "high": 0.6118
+     }
+    }
+   },
+   "dialect=D2": {
+    "n_utterances": 574,
+    "n_speakers": 40,
+    "normalised": {
+     "wer": {
+      "point": 0.7416,
+      "low": 0.6858,
+      "high": 0.8112
+     },
+     "cer": {
+      "point": 0.3849,
+      "low": 0.3422,
+      "high": 0.441
+     }
+    },
+    "raw": {
+     "wer": {
+      "point": 0.7543,
+      "low": 0.7033,
+      "high": 0.82
+     },
+     "cer": {
+      "point": 0.3981,
+      "low": 0.3567,
+      "high": 0.4527
+     }
+    }
+   },
+   "dialect=D3": {
+    "n_utterances": 539,
+    "n_speakers": 40,
+    "normalised": {
+     "wer": {
+      "point": 1.0652,
+      "low": 0.9637,
+      "high": 1.1842
+     },
+     "cer": {
+      "point": 0.5907,
+      "low": 0.5046,
+      "high": 0.6883
+     }
+    },
+    "raw": {
+     "wer": {
+      "point": 1.0627,
+      "low": 0.9648,
+      "high": 1.1744
+     },
+     "cer": {
+      "point": 0.6059,
+      "low": 0.5224,
+      "high": 0.7039
+     }
+    }
+   },
+   "dialect=D4": {
+    "n_utterances": 482,
+    "n_speakers": 40,
+    "normalised": {
+     "wer": {
+      "point": 1.0192,
+      "low": 0.9184,
+      "high": 1.1346
+     },
+     "cer": {
+      "point": 0.5119,
+      "low": 0.4397,
+      "high": 0.5904
+     }
+    },
+    "raw": {
+     "wer": {
+      "point": 1.0212,
+      "low": 0.9263,
+      "high": 1.1301
+     },
+     "cer": {
+      "point": 0.5291,
+      "low": 0.4569,
+      "high": 0.6074
+     }
+    }
+   },
+   "gender=FEMALE": {
+    "n_utterances": 1101,
+    "n_speakers": 80,
+    "normalised": {
+     "wer": {
+      "point": 0.9375,
+      "low": 0.8647,
+      "high": 1.0162
+     },
+     "cer": {
+      "point": 0.5033,
+      "low": 0.4507,
+      "high": 0.5613
+     }
+    },
+    "raw": {
+     "wer": {
+      "point": 0.9416,
+      "low": 0.872,
+      "high": 1.0152
+     },
+     "cer": {
+      "point": 0.5159,
+      "low": 0.4633,
+      "high": 0.5733
+     }
+    }
+   },
+   "gender=MALE": {
+    "n_utterances": 1064,
+    "n_speakers": 80,
+    "normalised": {
+     "wer": {
+      "point": 0.9115,
+      "low": 0.842,
+      "high": 0.9835
+     },
+     "cer": {
+      "point": 0.488,
+      "low": 0.4371,
+      "high": 0.5426
+     }
+    },
+    "raw": {
+     "wer": {
+      "point": 0.9145,
+      "low": 0.849,
+      "high": 0.9834
+     },
+     "cer": {
+      "point": 0.5028,
+      "low": 0.453,
+      "high": 0.5568
+     }
+    }
+   },
+   "age_group=18-24": {
+    "n_utterances": 973,
+    "n_speakers": 69,
+    "normalised": {
+     "wer": {
+      "point": 0.889,
+      "low": 0.8143,
+      "high": 0.9581
+     },
+     "cer": {
+      "point": 0.4593,
+      "low": 0.4118,
+      "high": 0.5047
+     }
+    },
+    "raw": {
+     "wer": {
+      "point": 0.8934,
+      "low": 0.8224,
+      "high": 0.9592
+     },
+     "cer": {
+      "point": 0.4724,
+      "low": 0.4244,
+      "high": 0.519
+     }
+    }
+   },
+   "age_group=25-30": {
+    "n_utterances": 516,
+    "n_speakers": 38,
+    "normalised": {
+     "wer": {
+      "point": 1.0004,
+      "low": 0.8947,
+      "high": 1.1139
+     },
+     "cer": {
+      "point": 0.5427,
+      "low": 0.4675,
+      "high": 0.6267
+     }
+    },
+    "raw": {
+     "wer": {
+      "point": 1.0009,
+      "low": 0.9009,
+      "high": 1.1097
+     },
+     "cer": {
+      "point": 0.5583,
+      "low": 0.483,
+      "high": 0.6429
+     }
+    }
+   },
+   "age_group=31-35": {
+    "n_utterances": 282,
+    "n_speakers": 20,
+    "normalised": {
+     "wer": {
+      "point": 1.0135,
+      "low": 0.849,
+      "high": 1.1901
+     },
+     "cer": {
+      "point": 0.5994,
+      "low": 0.4581,
+      "high": 0.7654
+     }
+    },
+    "raw": {
+     "wer": {
+      "point": 1.0132,
+      "low": 0.8559,
+      "high": 1.1815
+     },
+     "cer": {
+      "point": 0.6136,
+      "low": 0.4759,
+      "high": 0.7754
+     }
+    }
+   },
+   "age_group=36-40": {
+    "n_utterances": 96,
+    "n_speakers": 7,
+    "too_small": true,
+    "wer_point": 0.8923
+   },
+   "age_group=41-45": {
+    "n_utterances": 71,
+    "n_speakers": 5,
+    "too_small": true,
+    "wer_point": 0.8944
+   },
+   "age_group=46-50": {
+    "n_utterances": 56,
+    "n_speakers": 5,
+    "too_small": true,
+    "wer_point": 0.7013
+   },
+   "age_group=51-55": {
+    "n_utterances": 69,
+    "n_speakers": 5,
+    "too_small": true,
+    "wer_point": 0.824
+   },
+   "age_group=56-60": {
+    "n_utterances": 51,
+    "n_speakers": 5,
+    "too_small": true,
+    "wer_point": 0.7133
+   },
+   "age_group=60-100": {
+    "n_utterances": 51,
+    "n_speakers": 6,
+    "too_small": true,
+    "wer_point": 1.0198
+   }
+  }
+ },
+ "wall_seconds": 765
+}
