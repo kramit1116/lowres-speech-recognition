@@ -1,11 +1,11 @@
 {
-  "name": "zeroshot-hindi-token",
+  "name": "sft-r32-nohindi-s0",
   "init": "openai/whisper-small",
-  "language": "hindi",
+  "language": "bengali",
   "seeds": [
     0
   ],
-  "max_steps": 0,
+  "max_steps": 1500,
   "batch_size": 8,
   "grad_accum": 4,
   "lr": 0.001,
