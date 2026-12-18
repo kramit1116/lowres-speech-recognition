@@ -69,3 +69,8 @@
 ## 2026-12-18 zero-shot row collected (job -32)
 - Whisper-small zero-shot, Hindi language token, no training: test WER 0.925 (0.881 to 0.976), CER 0.496. Raw: `results/zeroshot-hindi-token_2026-12-17/`. D2 0.742, D1 0.929, D3 1.065, D4 1.019 (WER above 1 means many insertions).
 - Config set to the init comparison (sft-r32-nohindi-s0: Bengali token, same recipe) and submitted. Next: collect it, then error analysis, README, model card, CPU demo, latency.
+
+## 2026-12-18 error analysis, streaming code, README
+- Done: `lowres_asr.errors` + `scripts/error_analysis.py` (results saved for the fine-tuned and zero-shot runs), `docs/error-analysis.md`, `lowres_asr.streaming` (windowed pseudo-streaming, RTF), README, model card. 80 tests, ruff and mypy clean.
+- Init comparison (Bengali token, config already set) submitted twice (jobs -33, -34); both refused by Kaggle ("not accepted", most likely GPU slots full). Resubmit later.
+- Still to do: collect the init comparison, add its row; CPU demo script and latency need the trained adapter (kept in Kaggle output only, over the 3 MB collect limit): a kernel with `kernel_sources` pointing at lowres-asr-train could measure it on CPU; docs/design.md finish ("what failed"); CI workflow; commit count is low (about 60, target 80+).
