@@ -65,3 +65,7 @@
 - By dialect, test WER: D1 0.232 (the only training dialect), D2 0.314, D3 0.374, D4 0.581. The gap to D4 is the main finding so far. By gender 0.354 (F) vs 0.362 (M); old age bands have few speakers.
 - Training loss ends near 0.04 while dev WER is 0.23: strong fitting of one dialect; no overfitting check beyond dev yet.
 - Next: zero-shot row (config set to max_steps 0, job -31), then the non-Hindi-token init comparison, error analysis, model card, CPU demo, latency, README.
+
+## 2026-12-18 zero-shot row collected (job -32)
+- Whisper-small zero-shot, Hindi language token, no training: test WER 0.925 (0.881 to 0.976), CER 0.496. Raw: `results/zeroshot-hindi-token_2026-12-17/`. D2 0.742, D1 0.929, D3 1.065, D4 1.019 (WER above 1 means many insertions).
+- Config set to the init comparison (sft-r32-nohindi-s0: Bengali token, same recipe) and submitted. Next: collect it, then error analysis, README, model card, CPU demo, latency.
