@@ -174,4 +174,16 @@ choice does; what local agreement trades between latency and stability; how cons
 
 ## 10. What failed
 
-Nothing yet.
+Every item below was a real failed Kaggle run, recorded with its job number in `docs/progress.md`.
+
+- Zero-shot language survey, first runs: `No space left on device` in `/dev/shm` (the dataset config was downloaded in full
+  instead of streamed), then `No module named 'lowres_asr'` after about 200 s per language (a `pip install -e` inside the
+  running process does not change the import path of that process). Fixed by streaming and by adding the source folder to
+  `sys.path`.
+- Data kernel: the train split came out empty. In a read-speech corpus where every speaker reads the same prompt pool, the
+  speaker-sentence graph is one connected component, so grouping by component put everything in dev. Replaced by
+  `splits.make_speaker_splits` (hold out whole speakers, then drop other rows that carry a dev sentence), with a regression test.
+- Smoke run: the kernel cloned a stale commit because the source dataset was not re-versioned, then `get_peft_model` failed on
+  the image's old torchao (uninstalled in `run.py`, LoRA does not need it).
+- Init comparison (Bengali token): refused three times with "the notebook was not accepted" while other kernels held both GPU
+  slots; not a code fault. The row stays pending in the README until it runs.
