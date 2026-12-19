@@ -188,4 +188,7 @@ Every item below was a real failed Kaggle run, recorded with its job number in `
 - Init comparison (Bengali token): refused three times with "the notebook was not accepted" while other kernels held both GPU
   slots; not a code fault. A fourth submission was accepted and finished (result in the README).
 - Real-time factor on the CPU needs the trained adapter, which is over the 3 MB collect limit. The fix is a CPU kernel that reads
-  the train kernel's output through `kernel_sources` (`kaggle/latency/`), so no weights go into git.
+  the train kernel's output through `kernel_sources` (`kaggle/latency/`), so no weights go into git. It ran on 2026-12-19 (job -41):
+  fp32 RTF 1.08, int8 dynamic 0.82 on 4 Kaggle cores, 60 utterances, `results/cpu_latency_2026-12-19/`. The kernel only had the
+  Bengali-token adapter's output, so the Hindi-token headline model was not timed; plain PyTorch Whisper-small is borderline for live
+  use, and CTranslate2 (the M6 plan) was not tried.
