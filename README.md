@@ -15,13 +15,16 @@ resamples speakers (`src/lowres_asr/metrics.py`). One seed per row.
 |---|---|---|
 | Whisper-small, zero-shot, Hindi language token | 0.925 (0.881 to 0.976) | 0.496 (0.461 to 0.537) |
 | Whisper-small + LoRA r32, Hindi token, 1,500 steps | 0.358 (0.339 to 0.380) | 0.137 (0.128 to 0.148) |
-| Same recipe, Bengali token (no Hindi start) | 0.366 (0.346 to 0.388) | 0.142 (0.131 to 0.154) |
+| Same recipe, Bengali language token (the same multilingual weights, not a Hindi-fine-tuned start) | 0.366 (0.346 to 0.388) | 0.142 (0.131 to 0.154) |
 
 Raw files: `results/zeroshot-hindi-token_2026-12-17/`, `results/sft-r32-s0_2026-12-16/`, `results/sft-r32-nohindi-s0_2026-12-19/` (scores, per-utterance
 hypotheses, error analysis).
 
-Init comparison: the Bengali-token run is 0.008 WER worse than the Hindi-token run (0.366 vs 0.358) and the intervals overlap
-almost completely, so with one seed each this is no evidence that the Hindi start helps; by dialect it gives D1 0.242, D2 0.316,
+Language-token comparison (this is not a Hindi start: both runs begin from the same multilingual Whisper-small, only the language token in the
+prompt differs; a Whisper fine-tuned on Hindi first was not tried). The two runs are scored on the same 2,165 utterances, so the paired test applies
+(`python -m lowres_asr.paired`, `results/paired_hindi_vs_bengali_token_test_2026-12-19.json`): WER Hindi token minus Bengali token is -0.0078
+(95% -0.0142 to -0.0015), CER -0.0048 (-0.0111 to +0.0014). On this test set the Hindi-token run is slightly but consistently better in WER. That the
+token is the cause is not shown: each has one training seed, and seed variance is not in the interval. By dialect the Bengali-token run gives D1 0.242, D2 0.316,
 D3 0.374, D4 0.606 (same pattern).
 
 Fine-tuned (Hindi token) test WER by dialect: D1 0.232, D2 0.314, D3 0.374, D4 0.581. Training data is D1 only, so the gap to D4 is the main
@@ -49,6 +52,7 @@ Whisper-small on plain PyTorch CPU is therefore borderline for live use; a faste
 |---|---|
 | `src/lowres_asr/` | normaliser, metrics, filters, splits, augmentation, LoRA loop, evaluation, error analysis, chunked streaming |
 | `src/lowres_asr/recorder/` | consent-gated recording store and local HTTP server |
+| `src/lowres_asr/demo.py` | streaming demo: a WAV file fed in chunks, windows transcribed as they complete |
 | `kaggle/` | the kernels that ran on Kaggle (survey, zero-shot, data, training) |
 | `results/` | raw outputs with dates; `docs/` design, language choice, data card, error analysis |
 
@@ -59,7 +63,27 @@ pip install -e ".[dev]"      # add ".[ml]" for torch/peft
 make check                    # ruff, mypy, pytest
 python scripts/error_analysis.py results/sft-r32-s0_2026-12-16/hypotheses_test.json
 python -m lowres_asr.recorder.server --prompts prompts.json   # consent-based recorder
+python -m lowres_asr.demo clip.wav --adapter <dir>/ckpt/adapter --language hindi --window 8   # streaming demo, CPU
 ```
+
+The demo needs `.[ml]`, a 16 kHz mono 16-bit WAV and the adapter from the training kernel's output (the adapter is not in git; the owner publishes it
+at the end). Without `--adapter` it runs the base model. Its end-to-end path is tested on a tiny random Whisper (`tests/test_demo.py`); it was not run
+with the trained adapter in this repo.
+
+## Architecture
+
+```
+RESPIN (Kaggle, streamed) -> kaggle/data: filters, speaker-disjoint splits, manifest
+                          -> kaggle/train: LoRA on Whisper-small (src/lowres_asr/train.py) -> adapter, hypotheses_test.json
+hypotheses_test.json      -> evaluation.py (WER/CER, speaker-clustered bootstrap) -> result.json, errors.py -> error_analysis.json
+adapter + WAV             -> demo.py -> streaming.py (windows) -> text per window
+speaker (browser)         -> recorder/server.py -> recorder/store.py (consent first, withdraw deletes) -> export manifest
+```
+
+Recorder page (`docs/img/recorder-1440.png`, `docs/img/recorder-390.png`, real screenshots of `python -m lowres_asr.recorder.server`): consent text and
+profile first, recording only after the box is ticked.
+
+![Recorder consent page](docs/img/recorder-1440.png)
 
 Data and training need Kaggle (the corpus is streamed there; nothing from it is in this repository).
 No API keys are needed for anything here.
@@ -68,9 +92,12 @@ No API keys are needed for anything here.
 
 - Data: RESPIN read speech (agriculture and banking prompts), 39.85 h of training audio from 127 speakers, all dialect D1.
   Test covers D1 to D4. Results do not describe conversational or noisy speech.
-- One seed per row; differences smaller than the intervals should not be read as real.
+- One training seed per row (no seed repeats, no augmentation ablation, no CTranslate2); differences smaller than the intervals should not be read as real.
 - The corpus has several spellings for one word, so WER mixes acoustic and spelling errors.
-- The trained adapter stays in Kaggle output (not in git), so there is no local CPU demo; latency was measured inside a Kaggle CPU kernel, on 60 utterances and on the Bengali-token adapter only.
-- The streaming demo is windowed, not frame-level streaming (`src/lowres_asr/streaming.py`).
+- The trained adapter stays in Kaggle output (not in git), so the demo cannot be run from a fresh clone without it; latency was measured inside a Kaggle CPU kernel, on 60 utterances and on the Bengali-token adapter only.
+- The streaming demo (`src/lowres_asr/demo.py`) is windowed, not frame-level; its delay is the window plus decode time, and fp32 on 4 cores is slower than real time.
+- Result files record date, config and data hashes, not git commit or GPU name (Kaggle logs only); kernels from now on should record them. Dev has 5 speakers, so dev intervals are wide.
+- The recorder was not driven by a browser test of consent, record and withdraw; its server and store are covered by unit and HTTP tests.
+- The dataset licence comes from a Hub mirror card and must be checked against the IISc catalogue before publishing (owner).
 
 Licence: MIT. Dataset licence and source: `docs/data-card.md`.

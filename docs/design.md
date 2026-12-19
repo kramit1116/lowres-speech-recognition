@@ -170,7 +170,7 @@ choice does; what local agreement trades between latency and stability; how cons
 ## 9. Open questions (decided during the build, recorded here)
 
 - The language (M1).
-- Which Hindi-start checkpoint, if any, qualifies by licence (M3).
+- Which Hindi-start checkpoint, if any, qualifies by licence (M3). Answer: none was tried; the comparison that ran is Hindi vs Bengali language token on the same weights.
 
 ## 10. What failed
 
@@ -192,3 +192,10 @@ Every item below was a real failed Kaggle run, recorded with its job number in `
   fp32 RTF 1.08, int8 dynamic 0.82 on 4 Kaggle cores, 60 utterances, `results/cpu_latency_2026-12-19/`. The kernel only had the
   Bengali-token adapter's output, so the Hindi-token headline model was not timed; plain PyTorch Whisper-small is borderline for live
   use, and CTranslate2 (the M6 plan) was not tried.
+
+## Milestones not done, and why
+
+- Hindi-start LoRA (M4): not run; needs one more Kaggle run from an openly licensed Hindi Whisper-small. The README row is labelled as a language-token comparison.
+- 3 seeds and the augmentation ablation (M4), `results/test_main.json`: not run; each is a multi-hour GPU run and the quota went to the main run, the token run and the CPU latency run.
+- CTranslate2 int8 (M6): not tried. Streaming demo: now exists as `lowres_asr.demo`, tested on a tiny model only.
+- Playwright check of the recorder (M7): not written; server and store are tested over HTTP.
