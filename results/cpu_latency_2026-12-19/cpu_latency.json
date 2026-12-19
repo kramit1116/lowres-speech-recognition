@@ -1,0 +1,51 @@
+{
+ "adapter_run": "sft-r32-nohindi-s0",
+ "language_token": "bengali",
+ "n_utterances": 60,
+ "cpu": "x86_64",
+ "cpu_count": 4,
+ "torch": "2.11.0+cpu",
+ "date": "2026-12-19",
+ "fp32": {
+  "timing": {
+   "n": 60,
+   "audio_seconds": 363.47,
+   "decode_p50_s": 6.447,
+   "decode_p95_s": 8.424,
+   "rtf": 1.081
+  },
+  "score_on_sample": {
+   "wer": {
+    "point": 0.3389,
+    "low": 0.2578,
+    "high": 0.43
+   },
+   "cer": {
+    "point": 0.1358,
+    "low": 0.1017,
+    "high": 0.1708
+   }
+  }
+ },
+ "int8_dynamic": {
+  "timing": {
+   "n": 60,
+   "audio_seconds": 363.47,
+   "decode_p50_s": 4.89,
+   "decode_p95_s": 6.303,
+   "rtf": 0.815
+  },
+  "score_on_sample": {
+   "wer": {
+    "point": 0.3496,
+    "low": 0.2579,
+    "high": 0.4663
+   },
+   "cer": {
+    "point": 0.1486,
+    "low": 0.1072,
+    "high": 0.1935
+   }
+  }
+ }
+}
