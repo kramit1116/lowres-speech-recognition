@@ -51,7 +51,9 @@ def _valid_id(value: str) -> str:
 class Store:
     def __init__(self, root: Path) -> None:
         self.root = root
-        self._lock = threading.Lock()  # save and withdraw must not interleave: a save after withdrawal would keep audio
+        self._lock = (
+            threading.Lock()
+        )  # save and withdraw must not interleave: a save after withdrawal would keep audio
         (root / "speakers").mkdir(parents=True, exist_ok=True)
 
     def _dir(self, speaker_id: str) -> Path:

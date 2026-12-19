@@ -34,7 +34,9 @@ def make_handler(store: Store, prompts: dict[str, str]) -> type[BaseHTTPRequestH
 
         def _body(self) -> bytes:
             raw = self.headers.get("Content-Length")
-            if raw is None or not raw.isascii() or not raw.isdigit():  # missing, negative or not a number
+            if (
+                raw is None or not raw.isascii() or not raw.isdigit()
+            ):  # missing, negative or not a number
                 raise ValueError("a valid Content-Length is required")
             n = int(raw)
             if n > MAX_BODY:

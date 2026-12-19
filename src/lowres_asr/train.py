@@ -141,7 +141,9 @@ def save_checkpoint(
     path.mkdir(parents=True, exist_ok=True)
     model.save_pretrained(path / "adapter")
     torch.save(opt.state_dict(), path / "optimizer.pt")
-    if scaler is not None and scaler.is_enabled():  # the fp16 loss scale decides which steps are skipped
+    if (
+        scaler is not None and scaler.is_enabled()
+    ):  # the fp16 loss scale decides which steps are skipped
         torch.save(scaler.state_dict(), path / "scaler.pt")
     (path / "state.json").write_text(json.dumps({"step": step, "history": history}))
 

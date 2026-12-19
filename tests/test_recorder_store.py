@@ -76,7 +76,7 @@ def test_save_racing_withdraw_never_leaves_audio(tmp_path: Path) -> None:
         store = Store(tmp_path / str(_))
         sid = store.give_consent(True, Profile("", "", ""))
 
-        def saver() -> None:
+        def saver(store: Store = store, sid: str = sid) -> None:
             for i in range(20):
                 try:
                     store.save_recording(sid, f"p{i}", wav)

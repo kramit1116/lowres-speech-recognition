@@ -138,11 +138,12 @@ def test_resume_matches_uninterrupted_run(tmp_path: Path) -> None:
 
 
 def test_checkpoint_round_trips_the_grad_scaler_state(tmp_path: Path) -> None:
-    """The fp16 loss scale must survive a resume, or a resumed run can skip steps an uninterrupted one would not.
-    GradScaler only holds state when enabled (CUDA), so a stand-in with the same state_dict interface is used."""
+    """The fp16 loss scale must survive a resume, or a resumed run can skip steps an
+    uninterrupted one would not. GradScaler holds state only when enabled (CUDA), so a stand-in
+    with the same state_dict interface is used."""
     import torch
 
-    from lowres_asr.train import load_checkpoint, save_checkpoint
+    from lowres_asr.train import save_checkpoint
 
     class FakeScaler:
         def __init__(self, scale: float) -> None:
@@ -167,11 +168,11 @@ def test_checkpoint_round_trips_the_grad_scaler_state(tmp_path: Path) -> None:
     save_checkpoint(tmp_path, FakeModel(), opt, 5, [], FakeScaler(2048.0))
     assert torch.load(tmp_path / "scaler.pt")["scale"] == 2048.0
     fresh = FakeScaler(65536.0)
-    import lowres_asr.train as t
-
-    # load_checkpoint reads adapter weights through peft; stub that step, the scaler part is what is tested
+    # load_checkpoint reads adapter weights through peft; stub that step (the scaler is tested)
     import sys
     import types
+
+    import lowres_asr.train as t
 
     peft = types.ModuleType("peft")
     peft.set_peft_model_state_dict = lambda *a, **k: None  # type: ignore[attr-defined]
