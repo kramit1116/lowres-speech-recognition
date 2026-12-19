@@ -114,7 +114,7 @@ The decision, the table and the licences are committed before data work starts.
 
 A small web app: a consent screen that explains purpose, licence (CC BY 4.0 for contributed recordings), storage
 and how to withdraw; consent recorded with its text version and time; self-reported speaker details
-(age band 18 or over, gender, optional district), none preselected, with "prefer not to say"; people under 18 are refused, and the stored consent text (version 2) starts "I am 18 or older." so that choosing "prefer not to say" for age is still an adult statement; because a minor cannot release recordings under CC BY 4.0 alone; prompt sentences shown one by one; record,
+(age band 18 or over, gender, optional district), none preselected, with "prefer not to say"; people under 18 are refused, and the stored consent text (version 2) starts "I am 18 or older." so that choosing "prefer not to say" for age is still an adult statement, because a minor cannot release recordings under CC BY 4.0 alone; prompt sentences shown one by one; record,
 listen back, re-record, submit; a withdrawal code that deletes all of a contributor's recordings. Recordings are
 stored only on the instance that runs the tool, never uploaded elsewhere. No recordings are collected in this
 build; Playwright tests use Chromium's fake microphone.

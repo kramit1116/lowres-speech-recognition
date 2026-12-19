@@ -20,8 +20,8 @@ not tested for seed variance.
 
 ## Zero-shot (Whisper-small, Hindi language token)
 
-- 61.6 % of reference words substituted and 24.5 % insertions. 94 of 2,165 utterances produce more than twice the
-  reference length plus five words, mostly the token `तो` repeated until the generation limit (WER up to 15 on one utterance).
+- 61.6 % of reference words substituted and 24.5 % insertions. 94 of 2,165 utterances produce at least twice the
+  reference length plus five words (after normalisation; this count is not computed by code in the repo), mostly the token `तो` repeated until the generation limit (WER up to 15 on one utterance).
   This explains WER above 1 for D3 and D4.
 - It writes standard Hindi (`है`) where the references have Magahi forms (`हइ`, `हई`, `हय`), so even a correct
   transcription of the sounds is scored as wrong.

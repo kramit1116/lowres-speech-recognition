@@ -33,7 +33,7 @@ in test and are reported as points only in the result file.
 
 Error analysis (`docs/error-analysis.md`): most errors are substitutions (30.9 % of reference words), and the commonest are
 spelling variants of the same word (`हइ` vs `हई`), so WER overstates the acoustic error; zero-shot output loops on a repeated
-word in 94 of 2,165 utterances.
+word in 94 of 2,165 utterances (rule: after normalisation, at least twice the reference length plus five words; counted by hand-run script, not by repo code).
 
 CPU latency (`results/cpu_latency_2026-12-19/cpu_latency.json`, 60 test utterances, 363 s of audio, one Kaggle CPU kernel with 4 cores, torch 2.11 CPU,
 one utterance at a time, adapter merged). Measured on the Bengali-token adapter (the one whose weights were available to that kernel), not on the headline Hindi-token run:
@@ -82,7 +82,7 @@ speaker (browser)         -> recorder/server.py -> recorder/store.py (consent fi
 
 Recorder page (`docs/img/recorder-1440.png`, `docs/img/recorder-390.png`, real screenshots of `python -m lowres_asr.recorder.server`): consent text and
 profile first. No answer is preselected: recording starts only when the box is ticked and age group and gender are chosen, and
-speakers under 18 are refused, and the saved consent text (version 2) states "I am 18 or older" (by the page and by the store, `store.py`, tested over HTTP).
+speakers under 18 are refused, and the saved consent text (version 2) states "I am 18 or older"; the page shows it and `store.py` records it (tested over HTTP).
 
 ![Recorder consent page](docs/img/recorder-1440.png)
 
