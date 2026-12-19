@@ -32,7 +32,16 @@ Error analysis (`docs/error-analysis.md`): most errors are substitutions (30.9 %
 spelling variants of the same word (`हइ` vs `हई`), so WER overstates the acoustic error; zero-shot output loops on a repeated
 word in 94 of 2,165 utterances.
 
-CPU latency and real-time factor: **pending** (needs the trained adapter; see Limitations).
+CPU latency (`results/cpu_latency_2026-12-19/cpu_latency.json`, 60 test utterances, 363 s of audio, one Kaggle CPU kernel with 4 cores, torch 2.11 CPU,
+one utterance at a time, adapter merged). Measured on the Bengali-token adapter (the one whose weights were available to that kernel), not on the headline Hindi-token run:
+
+| Precision | Decode p50 / p95 per utterance | Real-time factor | WER on the 60 (95% interval) |
+|---|---|---|---|
+| fp32 | 6.4 s / 8.4 s | 1.08 | 0.339 (0.258 to 0.430) |
+| int8 dynamic quantisation | 4.9 s / 6.3 s | 0.82 | 0.350 (0.258 to 0.466) |
+
+So on 4 CPU cores fp32 runs slower than real time (RTF above 1), and int8 is just under real time; int8 changed WER by +0.011 on 60 utterances, well inside the interval.
+Whisper-small on plain PyTorch CPU is therefore borderline for live use; a faster runtime (CTranslate2) was not tried. The Kaggle CPU is not a user's laptop.
 
 ## Layout
 
@@ -61,7 +70,7 @@ No API keys are needed for anything here.
   Test covers D1 to D4. Results do not describe conversational or noisy speech.
 - One seed per row; differences smaller than the intervals should not be read as real.
 - The corpus has several spellings for one word, so WER mixes acoustic and spelling errors.
-- The trained adapter stays in Kaggle output (not in git). The CPU demo and latency numbers need it: pending.
+- The trained adapter stays in Kaggle output (not in git), so there is no local CPU demo; latency was measured inside a Kaggle CPU kernel, on 60 utterances and on the Bengali-token adapter only.
 - The streaming demo is windowed, not frame-level streaming (`src/lowres_asr/streaming.py`).
 
 Licence: MIT. Dataset licence and source: `docs/data-card.md`.
