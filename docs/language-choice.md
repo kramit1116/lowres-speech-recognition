@@ -18,8 +18,8 @@ saurabhk0317/respin_data_neurips25) lists, per language, the `train_clean` hours
 
 Samples carry `speaker_id`, `gender`, `age_group`, `dialect` and `domain` (agriculture or banking), so
 speaker-separated splits and group breakdowns are possible. Hours are far above the rule's minimum for all three. Caveats:
-the card is a third-party mirror (its licence statement must be checked against the IISc catalogue entry before any
-redistribution); the corpus is read speech on two domains, not conversation; `train_clean` is the filtered subset.
+the card is a third-party mirror (its licence statement was later confirmed against IISc's own README, see
+`docs/data-card.md`); the corpus is read speech on two domains, not conversation; `train_clean` is the filtered subset.
 
 Other sources seen in the same survey and why they are not the main source: Vaani (CC BY 4.0, gated, no
 Bhojpuri/Magahi/Maithili tag in the language list of the Hub card); IndicVoices and FLEURS (no tag for the three
@@ -56,8 +56,8 @@ about twice the training data (1,066 h against 552 h), which leaves room for the
 for a data-size ablation, so Magahi is chosen. Bhojpuri is rejected because Whisper already does comparatively well
 on it. Maithili is the fallback if Magahi data turns out to be broken.
 
-Licence: CC BY 4.0 on the Hub mirror card; to be checked against the IISc catalogue entry before any redistribution
-(no audio is redistributed in this repo).
+Licence: CC BY 4.0 on the Hub mirror card, confirmed against IISc's own README on 2026-12-20 (`docs/data-card.md`). No audio is
+redistributed in this repo.
 
 Limits of this decision: one model size, 300 utterances per language, intervals that overlap for the final two.
 

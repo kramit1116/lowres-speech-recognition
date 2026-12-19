@@ -2,15 +2,30 @@
 
 Numbers below come from `results/data_report.json` (Kaggle kernel `lowres-asr-data`, 2026-12-16, CPU, streaming).
 The manifest (`results/manifest.json`, sha256 `b2afba71...` in the report) holds only stream indices per split with
-their own sha256; no audio and no text is in this repository.
+their own sha256. No audio is in this repository. Corpus text is: see "Corpus text in this repository".
 
 ## Source and licence
 
 - Dataset: `rimrafadii/respin-iisc` on the Hugging Face Hub, config `mg` (Magahi), pinned revision
   `9a211ea7445f76995f2d4786abb410033755410d`. It mirrors IISc RESPIN-S1.0. Licence on the card: CC BY 4.0.
-- The mirror is third party. The licence has to be compared with the IISc catalogue entry before any redistribution of
-  audio. This repository redistributes none.
+- The mirror is third party, so the licence was compared with the official sources on 2026-12-20. All agree on CC BY 4.0: the
+  RESPIN README on IISc's [dataset site](https://spiredatasets.ee.iisc.ac.in/respincorpus) and the
+  [AIKosh entry](https://aikosh.indiaai.gov.in/home/datasets/details/iisc_respin_s1_0_corpus.html) uploaded by IISc.
 - Read speech: speakers read prompt sentences from two domains (agriculture, banking). It is not conversation.
+
+## Corpus text in this repository
+
+These files under `results/` contain RESPIN-S1.0 text and are shared under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode.en), not under this repository's MIT licence:
+
+- `*/hypotheses_test.json`: the reference sentence of each test utterance, with the corpus's speaker number, dialect, gender and
+  age band, next to the model output.
+- `*/error_analysis.json` and `zero_shot_candidates.json`: words and example sentences taken from the references.
+
+`docs/error-analysis.md` quotes a few of the same words. Changes made: only the scored utterances are kept, and the model output and scores are added.
+
+Credit: RESPIN-S1.0, Indian Institute of Science (IISc), Bengaluru. Citation requested by IISc: Saurabh et al., "RESPIN-S1.0: A read
+speech corpus of 10,000+ hours in dialects of nine Indian languages", 2025.
 
 ## Splits
 

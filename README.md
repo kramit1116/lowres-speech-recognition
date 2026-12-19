@@ -66,8 +66,8 @@ python -m lowres_asr.recorder.server --prompts examples/prompts.json   # consent
 python -m lowres_asr.demo clip.wav --adapter <dir>/ckpt/adapter --language hindi --window 8   # streaming demo, CPU
 ```
 
-The demo needs `.[ml]`, a 16 kHz mono 16-bit WAV and the adapter from the training kernel's output (the adapter is not in git; the owner publishes it
-at the end). Without `--adapter` it runs the base model. Its end-to-end path is tested on a tiny random Whisper (`tests/test_demo.py`); it was not run
+The demo needs `.[ml]`, a 16 kHz mono 16-bit WAV and the adapter from the training kernel's output (the adapter is not in git and
+not published). Without `--adapter` it runs the base model. Its end-to-end path is tested on a tiny random Whisper (`tests/test_demo.py`); it was not run
 with the trained adapter in this repo.
 
 ## Architecture
@@ -86,7 +86,7 @@ speakers under 18 are refused, and the saved consent text (version 2) states "I 
 
 ![Recorder consent page](docs/img/recorder-1440.png)
 
-Data and training need Kaggle (the corpus is streamed there; nothing from it is in this repository).
+Data and training need Kaggle (the corpus is streamed there). No audio from it is in this repository; the result files include its test sentences.
 No API keys are needed for anything here.
 
 ## Limitations
@@ -99,6 +99,6 @@ No API keys are needed for anything here.
 - The streaming demo (`src/lowres_asr/demo.py`; `main` and `load_model` are tested on a saved tiny checkpoint, the `language=` option only runs on a real Whisper checkpoint) is windowed, not frame-level; its delay is the window plus decode time, and fp32 on 4 cores is slower than real time.
 - Result files record date, config and data hashes, not git commit or GPU name (Kaggle logs only); kernels from now on should record them. Dev has 5 speakers, so dev intervals are wide.
 - The consent page was checked in Chromium by hand (nothing preselected, the start button enabled only when box, age and gender are set); the record and withdraw steps were not driven by a browser test; its server and store are covered by unit and HTTP tests.
-- The dataset licence comes from a Hub mirror card and must be checked against the IISc catalogue before publishing (owner).
 
-Licence: MIT. Dataset licence and source: `docs/data-card.md`.
+Licence: MIT for the code. The RESPIN-S1.0 sentences in `results/` are by the Indian Institute of Science (IISc), Bengaluru, under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode.en); source, citation and file list: `docs/data-card.md`.

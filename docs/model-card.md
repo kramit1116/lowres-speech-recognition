@@ -4,7 +4,7 @@
 
 - Base: `openai/whisper-small` (MIT licence). Method: LoRA, rank 32, Hindi language token, 1,500 steps, batch 8 x 4
   accumulation, peak learning rate 1e-3, speed and noise augmentation, seed 0, T4 GPU, 8,446 s.
-- Training data: RESPIN-S1.0 Magahi (CC BY 4.0 per the Hub mirror card), 39.85 h, 127 speakers, one dialect (D1).
+- Training data: RESPIN-S1.0 Magahi (CC BY 4.0, IISc), 39.85 h, 127 speakers, one dialect (D1).
   See `docs/data-card.md`.
 - Evaluation: 2,165 test utterances from 160 speakers not seen in training. WER 0.358 (0.339 to 0.380), CER 0.137
   (0.128 to 0.148). By dialect D1 0.232, D2 0.314, D3 0.374, D4 0.581.
