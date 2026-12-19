@@ -22,9 +22,10 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-CONSENT_VERSION = "1"
+CONSENT_VERSION = "2"
 CONSENT_TEXT = (
-    "I agree that my voice recordings and the answers below may be used to train and test "
+    "I am 18 or older. I agree that my voice recordings and the answers below may be used to "
+    "train and test "
     "speech recognition models, and may be shared as part of an open dataset under CC BY 4.0. "
     "My name is not stored. I can withdraw at any time and my recordings will be deleted."
 )

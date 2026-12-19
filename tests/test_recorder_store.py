@@ -111,3 +111,17 @@ def test_adult_and_undisclosed_age_groups_are_accepted(tmp_path: Path, age: str)
 def test_missing_gender_is_refused(tmp_path: Path) -> None:
     with pytest.raises(ValueError):
         Store(tmp_path).give_consent(True, Profile("18-30", "", ""))
+
+
+def test_stored_consent_states_the_speaker_is_an_adult(tmp_path: Path) -> None:
+    import json
+
+    from lowres_asr.recorder.store import CONSENT_TEXT, CONSENT_VERSION
+
+    assert CONSENT_VERSION == "2"
+    assert CONSENT_TEXT.startswith("I am 18 or older.")
+    sid = Store(tmp_path).give_consent(True, Profile("prefer not to say", "male", ""))
+    saved = json.loads(next(tmp_path.rglob("consent.json")).read_text())
+    assert saved["consent_version"] == "2"
+    assert saved["consent_text"].startswith("I am 18 or older.")
+    assert sid in str(next(tmp_path.rglob("consent.json")))
