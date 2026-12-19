@@ -37,6 +37,6 @@ pythonpath = ["kaggle/survey"]
 addopts = "-q"
 
 [[tool.mypy.overrides]]
-module = ["datasets", "datasets.*", "transformers", "transformers.*", "torch", "torch.*", "huggingface_hub", "huggingface_hub.*", "peft", "peft.*"]
+module = ["datasets", "datasets.*", "transformers", "transformers.*", "torch", "torch.*", "huggingface_hub", "huggingface_hub.*", "peft", "peft.*", "safetensors", "safetensors.*"]
 ignore_missing_imports = true
 follow_imports = "skip"
