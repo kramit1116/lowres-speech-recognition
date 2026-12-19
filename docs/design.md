@@ -186,4 +186,6 @@ Every item below was a real failed Kaggle run, recorded with its job number in `
 - Smoke run: the kernel cloned a stale commit because the source dataset was not re-versioned, then `get_peft_model` failed on
   the image's old torchao (uninstalled in `run.py`, LoRA does not need it).
 - Init comparison (Bengali token): refused three times with "the notebook was not accepted" while other kernels held both GPU
-  slots; not a code fault. The row stays pending in the README until it runs.
+  slots; not a code fault. A fourth submission was accepted and finished (result in the README).
+- Real-time factor on the CPU needs the trained adapter, which is over the 3 MB collect limit. The fix is a CPU kernel that reads
+  the train kernel's output through `kernel_sources` (`kaggle/latency/`), so no weights go into git.
