@@ -51,3 +51,20 @@ def test_refuses_without_consent(base: str) -> None:
     assert call(base + "/api/consent", json.dumps({"agreed": "yes"}).encode())[0] == 403
     assert call(base + "/api/record/p1", WAV, {"X-Speaker": "abc"})[0] == 403
     assert call(base + "/api/record/nope", WAV, {"X-Speaker": "abc"})[0] == 404
+
+
+def raw_post(base: str, length: str) -> bytes:
+    """POST a recording with a hand-written Content-Length, bypassing urllib which would correct it."""
+    import socket
+
+    host, port = base.removeprefix("http://").split(":")
+    head = f"POST /api/record/p1 HTTP/1.1\r\nHost: x\r\nX-Speaker: abc\r\nContent-Length: {length}\r\n\r\n"
+    with socket.create_connection((host, int(port)), timeout=5) as s:
+        s.sendall(head.encode() + WAV)
+        s.shutdown(socket.SHUT_WR)
+        return s.recv(4096)
+
+
+@pytest.mark.parametrize("length", ["-1", "abc", "1.5", " -1"])
+def test_bad_content_length_is_refused_not_read_to_the_end(base: str, length: str) -> None:
+    assert raw_post(base, length).startswith(b"HTTP/1.0 400")

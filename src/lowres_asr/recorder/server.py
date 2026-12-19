@@ -33,7 +33,10 @@ def make_handler(store: Store, prompts: dict[str, str]) -> type[BaseHTTPRequestH
             self._send(status, json.dumps(obj, ensure_ascii=False).encode("utf-8"))
 
         def _body(self) -> bytes:
-            n = int(self.headers.get("Content-Length", "0"))
+            raw = self.headers.get("Content-Length")
+            if raw is None or not raw.isascii() or not raw.isdigit():  # missing, negative or not a number
+                raise ValueError("a valid Content-Length is required")
+            n = int(raw)
             if n > MAX_BODY:
                 raise ValueError("body too large")
             return self.rfile.read(n)
