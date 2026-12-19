@@ -81,7 +81,8 @@ speaker (browser)         -> recorder/server.py -> recorder/store.py (consent fi
 ```
 
 Recorder page (`docs/img/recorder-1440.png`, `docs/img/recorder-390.png`, real screenshots of `python -m lowres_asr.recorder.server`): consent text and
-profile first, recording only after the box is ticked.
+profile first. No answer is preselected: recording starts only when the box is ticked and age group and gender are chosen, and
+speakers under 18 are refused (by the page and by the store, `store.py`, tested over HTTP).
 
 ![Recorder consent page](docs/img/recorder-1440.png)
 
@@ -95,9 +96,9 @@ No API keys are needed for anything here.
 - One training seed per row (no seed repeats, no augmentation ablation, no CTranslate2); differences smaller than the intervals should not be read as real.
 - The corpus has several spellings for one word, so WER mixes acoustic and spelling errors.
 - The trained adapter stays in Kaggle output (not in git), so the demo cannot be run from a fresh clone without it; latency was measured inside a Kaggle CPU kernel, on 60 utterances and on the Bengali-token adapter only.
-- The streaming demo (`src/lowres_asr/demo.py`) is windowed, not frame-level; its delay is the window plus decode time, and fp32 on 4 cores is slower than real time.
+- The streaming demo (`src/lowres_asr/demo.py`; `main` and `load_model` are tested on a saved tiny checkpoint, the `language=` option only runs on a real Whisper checkpoint) is windowed, not frame-level; its delay is the window plus decode time, and fp32 on 4 cores is slower than real time.
 - Result files record date, config and data hashes, not git commit or GPU name (Kaggle logs only); kernels from now on should record them. Dev has 5 speakers, so dev intervals are wide.
-- The recorder was not driven by a browser test of consent, record and withdraw; its server and store are covered by unit and HTTP tests.
+- The consent page was checked in Chromium by hand (nothing preselected, the start button enabled only when box, age and gender are set); the record and withdraw steps were not driven by a browser test; its server and store are covered by unit and HTTP tests.
 - The dataset licence comes from a Hub mirror card and must be checked against the IISc catalogue before publishing (owner).
 
 Licence: MIT. Dataset licence and source: `docs/data-card.md`.

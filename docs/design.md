@@ -113,8 +113,8 @@ The decision, the table and the licences are committed before data work starts.
 ### 3.6 Consent-based recording tool
 
 A small web app: a consent screen that explains purpose, licence (CC BY 4.0 for contributed recordings), storage
-and how to withdraw; consent recorded with its text version and time; optional self-reported speaker details
-(age band, gender, district, languages) with "prefer not to say"; prompt sentences shown one by one; record,
+and how to withdraw; consent recorded with its text version and time; self-reported speaker details
+(age band 18 or over, gender, optional district), none preselected, with "prefer not to say"; people under 18 are refused, because a minor cannot release recordings under CC BY 4.0 alone; prompt sentences shown one by one; record,
 listen back, re-record, submit; a withdrawal code that deletes all of a contributor's recordings. Recordings are
 stored only on the instance that runs the tool, never uploaded elsewhere. No recordings are collected in this
 build; Playwright tests use Chromium's fake microphone.
