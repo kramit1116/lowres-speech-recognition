@@ -62,7 +62,7 @@ Whisper-small on plain PyTorch CPU is therefore borderline for live use; a faste
 pip install -e ".[dev]"      # add ".[ml]" for torch/peft
 make check                    # ruff, mypy, pytest
 python scripts/error_analysis.py results/sft-r32-s0_2026-12-16/hypotheses_test.json
-python -m lowres_asr.recorder.server --prompts prompts.json   # consent-based recorder
+python -m lowres_asr.recorder.server --prompts examples/prompts.json   # consent-based recorder (example prompts, written for this repo)
 python -m lowres_asr.demo clip.wav --adapter <dir>/ckpt/adapter --language hindi --window 8   # streaming demo, CPU
 ```
 

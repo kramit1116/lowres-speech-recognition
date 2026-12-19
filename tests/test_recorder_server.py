@@ -94,3 +94,20 @@ def test_page_has_no_preselected_age_or_under_18_option(base: str) -> None:
     assert "under 18</option>" not in page
     assert '<select id="age"><option value="" selected disabled>' in page
     assert "prefer not to say</option>" in page
+
+
+def test_example_prompts_file_loads_and_is_served(tmp_path: Path) -> None:
+    path = Path(__file__).resolve().parents[1] / "examples" / "prompts.json"
+    prompts = json.loads(path.read_text(encoding="utf-8"))
+    assert prompts and all(
+        isinstance(k, str) and isinstance(v, str) and v for k, v in prompts.items()
+    )
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(Store(tmp_path), prompts))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        _, body = call(f"http://127.0.0.1:{srv.server_address[1]}/api/prompts")
+    finally:
+        srv.shutdown()
+    served = body["prompts"]
+    assert isinstance(served, list)
+    assert [p["id"] for p in served] == list(prompts)
