@@ -4,7 +4,7 @@ Fine-tuning a small Whisper model (LoRA, on Kaggle) for Magahi, an Indian langua
 badly, with a measured comparison against zero-shot use, speaker-separated evaluation and an error analysis. It also
 contains a consent-based recording tool for adding native-speaker data later.
 
-Status: work in progress. Rows marked **pending** have no result yet; no number in this file is estimated.
+Status: all results below are measured and come from files in `results/`; nothing in this file is estimated. Open items are listed under Limitations.
 
 ## Results (test split: 2,165 utterances, 160 speakers, 3.12 h)
 
