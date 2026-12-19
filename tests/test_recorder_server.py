@@ -35,9 +35,12 @@ def call(
         return e.code, json.loads(e.read())
 
 
+ADULT = {"age_group": "18-30", "gender": "female"}
+
+
 def test_full_flow(base: str) -> None:
     assert call(base + "/api/prompts")[1]["prompts"] == [{"id": "p1", "text": "वाक्य"}]
-    code, body = call(base + "/api/consent", json.dumps({"agreed": True}).encode())
+    code, body = call(base + "/api/consent", json.dumps({"agreed": True, **ADULT}).encode())
     assert code == 200
     sid = str(body["speaker_id"])
     assert call(base + "/api/record/p1", WAV, {"X-Speaker": sid})[0] == 200
@@ -71,3 +74,23 @@ def raw_post(base: str, length: str) -> bytes:
 @pytest.mark.parametrize("length", ["-1", "abc", "1.5", " -1"])
 def test_bad_content_length_is_refused_not_read_to_the_end(base: str, length: str) -> None:
     assert raw_post(base, length).startswith(b"HTTP/1.0 400")
+
+
+def test_under_18_is_refused_over_http_and_nothing_is_stored(base: str) -> None:
+    code, body = call(
+        base + "/api/consent",
+        json.dumps({"agreed": True, "age_group": "under 18", "gender": "male"}).encode(),
+    )
+    assert code == 403 and "under 18" in str(body["error"])
+    assert (
+        call(base + "/api/consent", json.dumps({"agreed": True, "gender": "male"}).encode())[0]
+        == 400
+    )
+
+
+def test_page_has_no_preselected_age_or_under_18_option(base: str) -> None:
+    with urllib.request.urlopen(base + "/") as r:
+        page = r.read().decode()
+    assert "under 18</option>" not in page
+    assert '<select id="age"><option value="" selected disabled>' in page
+    assert "prefer not to say</option>" in page

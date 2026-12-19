@@ -8,7 +8,7 @@ import pytest
 from lowres_asr.recorder.store import ConsentError, Profile, Store
 
 WAV = b"RIFF\x24\x00\x00\x00WAVEfmt " + b"\x00" * 20
-PROFILE = Profile("18-30", "f", "Patna")
+PROFILE = Profile("18-30", "female", "Patna")
 
 
 def test_no_consent_no_speaker(tmp_path: Path) -> None:
@@ -74,7 +74,7 @@ def test_save_racing_withdraw_never_leaves_audio(tmp_path: Path) -> None:
     wav = b"RIFF\x24\x00\x00\x00WAVEfmt " + b"\x00" * 20
     for _ in range(30):
         store = Store(tmp_path / str(_))
-        sid = store.give_consent(True, Profile("", "", ""))
+        sid = store.give_consent(True, PROFILE)
 
         def saver(store: Store = store, sid: str = sid) -> None:
             for i in range(20):
@@ -88,3 +88,26 @@ def test_save_racing_withdraw_never_leaves_audio(tmp_path: Path) -> None:
         store.withdraw(sid)
         t.join()
         assert list((tmp_path / str(_) / "speakers" / sid).glob("*.wav")) == []
+
+
+@pytest.mark.parametrize("age", ["under 18", "", "17", "UNDER 18"])
+def test_minors_and_missing_age_are_refused_and_nothing_is_stored(tmp_path: Path, age: str) -> None:
+    store = Store(tmp_path)
+    with pytest.raises((ConsentError, ValueError)):
+        store.give_consent(True, Profile(age, "female", ""))
+    assert list((tmp_path / "speakers").iterdir()) == []
+
+
+def test_under_18_gets_a_clear_message(tmp_path: Path) -> None:
+    with pytest.raises(ConsentError, match="under 18"):
+        Store(tmp_path).give_consent(True, Profile("under 18", "female", ""))
+
+
+@pytest.mark.parametrize("age", ["18-30", "31-50", "over 50", "prefer not to say"])
+def test_adult_and_undisclosed_age_groups_are_accepted(tmp_path: Path, age: str) -> None:
+    assert Store(tmp_path).give_consent(True, Profile(age, "other / prefer not to say", ""))
+
+
+def test_missing_gender_is_refused(tmp_path: Path) -> None:
+    with pytest.raises(ValueError):
+        Store(tmp_path).give_consent(True, Profile("18-30", "", ""))

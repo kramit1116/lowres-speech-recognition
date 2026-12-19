@@ -22,9 +22,10 @@ button:disabled{opacity:.5;cursor:default}
 <section id="consent" class="consent">
 <p id="ctext" class="mut">Loading…</p>
 <label for="age">Age group</label>
-<select id="age"><option>under 18</option><option>18-30</option><option>31-50</option><option>over 50</option></select>
+<select id="age"><option value="" selected disabled>Choose</option><option>18-30</option><option>31-50</option><option>over 50</option><option>prefer not to say</option></select>
+<p class="mut" style="margin:.25rem 0 0">Speakers must be 18 or older.</p>
 <label for="gender">Gender</label>
-<select id="gender"><option>female</option><option>male</option><option>other / prefer not to say</option></select>
+<select id="gender"><option value="" selected disabled>Choose</option><option>female</option><option>male</option><option>other / prefer not to say</option></select>
 <label for="region">Home district or region (optional)</label>
 <input id="region" autocomplete="off">
 <label><input type="checkbox" id="agree"> I have read this and agree.</label>
@@ -41,9 +42,9 @@ button:disabled{opacity:.5;cursor:default}
 <script>
 const $=id=>document.getElementById(id);let speaker=null,prompts=[],i=0,rec=null,chunks=[],ctx=null,src=null,proc=null,stream=null;
 const say=(t,e)=>{$("msg").textContent=t;$("msg").className=e?"err":""};
-fetch("/api/prompts").then(r=>r.json()).then(d=>{$("ctext").textContent=d.consent_text;prompts=d.prompts;$("agree").onchange=()=>$("start").disabled=!$("agree").checked}).catch(()=>say("Could not load prompts.",1));
+fetch("/api/prompts").then(r=>r.json()).then(d=>{$("ctext").textContent=d.consent_text;prompts=d.prompts;const ready=()=>$("start").disabled=!($("agree").checked&&$("age").value&&$("gender").value);["agree","age","gender"].forEach(k=>$(k).onchange=ready)}).catch(()=>say("Could not load prompts.",1));
 $("start").onclick=async()=>{const r=await fetch("/api/consent",{method:"POST",body:JSON.stringify({agreed:true,age_group:$("age").value,gender:$("gender").value,region:$("region").value})});
- if(!r.ok){say("Consent was not saved.",1);return}speaker=(await r.json()).speaker_id;$("consent").hidden=true;$("rec").hidden=false;show();say("")};
+ if(!r.ok){say((await r.json()).error||"Consent was not saved.",1);return}speaker=(await r.json()).speaker_id;$("consent").hidden=true;$("rec").hidden=false;show();say("")};
 function show(){if(i>=prompts.length){$("prompt").textContent="Thank you. All sentences are recorded.";$("rbtn").disabled=true;$("next").disabled=true;return}
  $("count").textContent=`Sentence ${i+1} of ${prompts.length}`;$("prompt").textContent=prompts[i].text;$("next").disabled=true}
 function wav(f,rate){const n=f.reduce((a,b)=>a+b.length,0),b=new DataView(new ArrayBuffer(44+n*2));const w=(o,s)=>[...s].forEach((c,k)=>b.setUint8(o+k,c.charCodeAt(0)));

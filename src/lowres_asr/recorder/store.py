@@ -29,6 +29,10 @@ CONSENT_TEXT = (
     "My name is not stored. I can withdraw at any time and my recordings will be deleted."
 )
 _ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+# Speakers must be adults: a minor cannot release recordings under CC BY 4.0 alone. "under 18" is refused,
+# and so is a missing answer, so nobody is recorded under a default they never chose.
+AGE_GROUPS = ("18-30", "31-50", "over 50", "prefer not to say")
+GENDERS = ("female", "male", "other / prefer not to say")
 
 
 class ConsentError(Exception):
@@ -71,6 +75,12 @@ class Store:
     def give_consent(self, agreed: bool, profile: Profile) -> str:
         if not agreed:
             raise ConsentError("consent not given")
+        if profile.age_group == "under 18":
+            raise ConsentError("recordings from people under 18 are not accepted")
+        if profile.age_group not in AGE_GROUPS:
+            raise ValueError(f"choose an age group: {', '.join(AGE_GROUPS)}")
+        if profile.gender not in GENDERS:
+            raise ValueError(f"choose a gender: {', '.join(GENDERS)}")
         speaker_id = secrets.token_hex(8)
         folder = self._dir(speaker_id)
         folder.mkdir(parents=True)
