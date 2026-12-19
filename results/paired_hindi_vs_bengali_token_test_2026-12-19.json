@@ -1,0 +1,18 @@
+{
+ "n_utterances": 2165,
+ "n_speakers": 160,
+ "n_boot": 2000,
+ "seed": 0,
+ "wer": {
+  "a_minus_b": -0.0078,
+  "low": -0.0142,
+  "high": -0.0015
+ },
+ "cer": {
+  "a_minus_b": -0.0048,
+  "low": -0.0111,
+  "high": 0.0014
+ },
+ "a": "results/sft-r32-s0_2026-12-16/hypotheses_test.json",
+ "b": "results/sft-r32-nohindi-s0_2026-12-19/hypotheses_test.json"
+}
