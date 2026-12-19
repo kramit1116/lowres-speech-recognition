@@ -17,6 +17,7 @@ import json
 import re
 import secrets
 import shutil
+import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -42,7 +43,7 @@ class Profile:
 
 
 def _valid_id(value: str) -> str:
-    if not _ID.match(value):
+    if not _ID.fullmatch(value):
         raise ValueError(f"invalid id: {value!r}")
     return value
 
@@ -50,6 +51,7 @@ def _valid_id(value: str) -> str:
 class Store:
     def __init__(self, root: Path) -> None:
         self.root = root
+        self._lock = threading.Lock()  # save and withdraw must not interleave: a save after withdrawal would keep audio
         (root / "speakers").mkdir(parents=True, exist_ok=True)
 
     def _dir(self, speaker_id: str) -> Path:
@@ -86,27 +88,29 @@ class Store:
         return speaker_id
 
     def save_recording(self, speaker_id: str, prompt_id: str, wav: bytes) -> Path:
-        self._consent(speaker_id)
         if not wav.startswith(b"RIFF") or wav[8:12] != b"WAVE":
             raise ValueError("not a WAV file")
-        path = self._dir(speaker_id) / f"{_valid_id(prompt_id)}.wav"
-        path.write_bytes(wav)
+        with self._lock:
+            self._consent(speaker_id)
+            path = self._dir(speaker_id) / f"{_valid_id(prompt_id)}.wav"
+            path.write_bytes(wav)
         return path
 
     def withdraw(self, speaker_id: str) -> int:
         """Delete every recording and mark consent withdrawn. Returns files deleted."""
         folder = self._dir(speaker_id)
         consent = folder / "consent.json"
-        if not consent.exists():
-            raise ConsentError("no consent on file")
-        deleted = 0
-        for wav in folder.glob("*.wav"):
-            wav.unlink()
-            deleted += 1
-        record = json.loads(consent.read_text(encoding="utf-8"))
-        record["withdrawn"] = True
-        record["profile"] = {}
-        consent.write_text(json.dumps(record, ensure_ascii=False), "utf-8")
+        with self._lock:
+            if not consent.exists():
+                raise ConsentError("no consent on file")
+            record = json.loads(consent.read_text(encoding="utf-8"))
+            record["withdrawn"] = True  # mark first, so a save that starts later is refused
+            record["profile"] = {}
+            consent.write_text(json.dumps(record, ensure_ascii=False), "utf-8")
+            deleted = 0
+            for wav in folder.glob("*.wav"):
+                wav.unlink()
+                deleted += 1
         return deleted
 
     def erase(self, speaker_id: str) -> None:

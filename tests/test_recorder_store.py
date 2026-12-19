@@ -58,3 +58,33 @@ def test_rejects_path_tricks_and_non_wav(tmp_path: Path) -> None:
         store.save_recording("../x", "p1", WAV)
     with pytest.raises(ValueError):
         store.save_recording(sid, "p1", b"not audio")
+
+
+def test_id_with_trailing_newline_is_rejected(tmp_path: Path) -> None:
+    store = Store(tmp_path)
+    with pytest.raises(ValueError):
+        store.withdraw("abc\n")
+
+
+def test_save_racing_withdraw_never_leaves_audio(tmp_path: Path) -> None:
+    import threading
+
+    from lowres_asr.recorder.store import ConsentError
+
+    wav = b"RIFF\x24\x00\x00\x00WAVEfmt " + b"\x00" * 20
+    for _ in range(30):
+        store = Store(tmp_path / str(_))
+        sid = store.give_consent(True, Profile("", "", ""))
+
+        def saver() -> None:
+            for i in range(20):
+                try:
+                    store.save_recording(sid, f"p{i}", wav)
+                except ConsentError:
+                    return
+
+        t = threading.Thread(target=saver)
+        t.start()
+        store.withdraw(sid)
+        t.join()
+        assert list((tmp_path / str(_) / "speakers" / sid).glob("*.wav")) == []
