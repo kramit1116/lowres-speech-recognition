@@ -29,8 +29,8 @@ CONSENT_TEXT = (
     "My name is not stored. I can withdraw at any time and my recordings will be deleted."
 )
 _ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
-# Speakers must be adults: a minor cannot release recordings under CC BY 4.0 alone. "under 18" is refused,
-# and so is a missing answer, so nobody is recorded under a default they never chose.
+# Speakers must be adults: a minor cannot release recordings under CC BY 4.0 alone.
+# "under 18" is refused, and so is a missing answer: nobody is recorded under a default.
 AGE_GROUPS = ("18-30", "31-50", "over 50", "prefer not to say")
 GENDERS = ("female", "male", "other / prefer not to say")
 
