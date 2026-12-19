@@ -15,12 +15,16 @@ resamples speakers (`src/lowres_asr/metrics.py`). One seed per row.
 |---|---|---|
 | Whisper-small, zero-shot, Hindi language token | 0.925 (0.881 to 0.976) | 0.496 (0.461 to 0.537) |
 | Whisper-small + LoRA r32, Hindi token, 1,500 steps | 0.358 (0.339 to 0.380) | 0.137 (0.128 to 0.148) |
-| Same recipe, Bengali token (no Hindi start) | pending | pending |
+| Same recipe, Bengali token (no Hindi start) | 0.366 (0.346 to 0.388) | 0.142 (0.131 to 0.154) |
 
-Raw files: `results/zeroshot-hindi-token_2026-12-17/`, `results/sft-r32-s0_2026-12-16/` (scores, per-utterance
+Raw files: `results/zeroshot-hindi-token_2026-12-17/`, `results/sft-r32-s0_2026-12-16/`, `results/sft-r32-nohindi-s0_2026-12-19/` (scores, per-utterance
 hypotheses, error analysis).
 
-Fine-tuned test WER by dialect: D1 0.232, D2 0.314, D3 0.374, D4 0.581. Training data is D1 only, so the gap to D4 is the main
+Init comparison: the Bengali-token run is 0.008 WER worse than the Hindi-token run (0.366 vs 0.358) and the intervals overlap
+almost completely, so with one seed each this is no evidence that the Hindi start helps; by dialect it gives D1 0.242, D2 0.316,
+D3 0.374, D4 0.606 (same pattern).
+
+Fine-tuned (Hindi token) test WER by dialect: D1 0.232, D2 0.314, D3 0.374, D4 0.581. Training data is D1 only, so the gap to D4 is the main
 finding, not a footnote. By gender 0.354 (F) vs 0.362 (M), intervals overlap. Age groups above 35 have fewer than 10 speakers
 in test and are reported as points only in the result file.
 
