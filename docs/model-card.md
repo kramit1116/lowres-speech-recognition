@@ -19,3 +19,9 @@ telephone audio, and not suitable for anything where a transcription error has c
 - Speaker groups with fewer than 10 test speakers are not given intervals.
 - One seed; no variance estimate across seeds.
 - No fairness claim beyond the gender and age breakdowns in the result file.
+
+## Speed on CPU
+
+Measured in a Kaggle CPU kernel (4 cores, torch 2.11, one utterance at a time) on 60 test utterances with the Bengali-token adapter: real-time factor 1.08 in fp32 and 0.82 with
+int8 dynamic quantisation; WER on those 60 changed from 0.339 to 0.350 (intervals overlap). Raw file: `results/cpu_latency_2026-12-19/cpu_latency.json`. Not measured on the Hindi-token adapter
+or on a consumer laptop.

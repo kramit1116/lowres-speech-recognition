@@ -74,3 +74,7 @@
 - Done: `lowres_asr.errors` + `scripts/error_analysis.py` (results saved for the fine-tuned and zero-shot runs), `docs/error-analysis.md`, `lowres_asr.streaming` (windowed pseudo-streaming, RTF), README, model card. 80 tests, ruff and mypy clean.
 - Init comparison (Bengali token, config already set) submitted twice (jobs -33, -34); both refused by Kaggle ("not accepted", most likely GPU slots full). Resubmit later.
 - Still to do: collect the init comparison, add its row; CPU demo script and latency need the trained adapter (kept in Kaggle output only, over the 3 MB collect limit): a kernel with `kernel_sources` pointing at lowres-asr-train could measure it on CPU; docs/design.md finish ("what failed"); CI workflow; commit count is low (about 60, target 80+).
+
+## 2026-12-19 CPU latency collected (job -41/-42)
+- Kernel lowres-asr-latency: fp32 RTF 1.08 (p50 6.4 s), int8 RTF 0.82 (p50 4.9 s), 60 utterances, Bengali-token adapter. Raw in `results/cpu_latency_2026-12-19/`. README, model card updated.
+- Next: CI on claude/ci, review stage. Commit count about 72.
