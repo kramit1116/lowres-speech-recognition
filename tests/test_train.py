@@ -135,3 +135,56 @@ def test_resume_matches_uninterrupted_run(tmp_path: Path) -> None:
     for (n, p), (_, q) in zip(straight.named_parameters(), resumed.named_parameters(), strict=True):
         if p.requires_grad:
             assert torch.allclose(p, q, atol=1e-6), n
+
+
+def test_checkpoint_round_trips_the_grad_scaler_state(tmp_path: Path) -> None:
+    """The fp16 loss scale must survive a resume, or a resumed run can skip steps an uninterrupted one would not.
+    GradScaler only holds state when enabled (CUDA), so a stand-in with the same state_dict interface is used."""
+    import torch
+
+    from lowres_asr.train import load_checkpoint, save_checkpoint
+
+    class FakeScaler:
+        def __init__(self, scale: float) -> None:
+            self.scale = scale
+
+        def is_enabled(self) -> bool:
+            return True
+
+        def state_dict(self) -> dict[str, float]:
+            return {"scale": self.scale}
+
+        def load_state_dict(self, d: dict[str, float]) -> None:
+            self.scale = d["scale"]
+
+    class FakeModel:
+        def save_pretrained(self, path: Path) -> None:
+            path.mkdir(parents=True)
+            (path / "adapter_model.safetensors").write_bytes(b"")
+
+    lin = torch.nn.Linear(1, 1)
+    opt = torch.optim.AdamW(lin.parameters())
+    save_checkpoint(tmp_path, FakeModel(), opt, 5, [], FakeScaler(2048.0))
+    assert torch.load(tmp_path / "scaler.pt")["scale"] == 2048.0
+    fresh = FakeScaler(65536.0)
+    import lowres_asr.train as t
+
+    # load_checkpoint reads adapter weights through peft; stub that step, the scaler part is what is tested
+    import sys
+    import types
+
+    peft = types.ModuleType("peft")
+    peft.set_peft_model_state_dict = lambda *a, **k: None  # type: ignore[attr-defined]
+    st = types.ModuleType("safetensors.torch")
+    st.load_file = lambda *a, **k: {}  # type: ignore[attr-defined]
+    saved = {k: sys.modules.get(k) for k in ("peft", "safetensors.torch")}
+    sys.modules["peft"], sys.modules["safetensors.torch"] = peft, st
+    try:
+        step, _ = t.load_checkpoint(tmp_path, None, opt, fresh)
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                sys.modules.pop(k, None)
+            else:
+                sys.modules[k] = v
+    assert step == 5 and fresh.scale == 2048.0

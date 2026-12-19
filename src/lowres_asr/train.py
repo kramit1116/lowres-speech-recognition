@@ -131,15 +131,24 @@ def apply_lora(model: Any, s: LoraSettings) -> Any:
 
 
 def save_checkpoint(
-    path: Path, model: Any, opt: torch.optim.Optimizer, step: int, history: list[dict[str, float]]
+    path: Path,
+    model: Any,
+    opt: torch.optim.Optimizer,
+    step: int,
+    history: list[dict[str, float]],
+    scaler: Any = None,
 ) -> None:
     path.mkdir(parents=True, exist_ok=True)
     model.save_pretrained(path / "adapter")
     torch.save(opt.state_dict(), path / "optimizer.pt")
+    if scaler is not None and scaler.is_enabled():  # the fp16 loss scale decides which steps are skipped
+        torch.save(scaler.state_dict(), path / "scaler.pt")
     (path / "state.json").write_text(json.dumps({"step": step, "history": history}))
 
 
-def load_checkpoint(path: Path, model: Any, opt: torch.optim.Optimizer) -> tuple[int, list[Any]]:
+def load_checkpoint(
+    path: Path, model: Any, opt: torch.optim.Optimizer, scaler: Any = None
+) -> tuple[int, list[Any]]:
     """Restore adapter weights and optimiser; returns (step, history), or (0, []) if none."""
     state = path / "state.json"
     if not state.exists():
@@ -150,6 +159,8 @@ def load_checkpoint(path: Path, model: Any, opt: torch.optim.Optimizer) -> tuple
     weights = load_file(str(path / "adapter" / "adapter_model.safetensors"))
     set_peft_model_state_dict(model, weights)
     opt.load_state_dict(torch.load(path / "optimizer.pt", map_location="cpu"))
+    if scaler is not None and scaler.is_enabled() and (path / "scaler.pt").exists():
+        scaler.load_state_dict(torch.load(path / "scaler.pt", map_location="cpu"))
     meta = json.loads(state.read_text())
     return int(meta["step"]), list(meta["history"])
 
@@ -174,9 +185,9 @@ def train(
     params = [p for p in model.parameters() if p.requires_grad]
     opt = torch.optim.AdamW(params, lr=s.lr, weight_decay=s.weight_decay)
     ckpt = out_dir / "ckpt"
-    step, history = load_checkpoint(ckpt, model, opt)
     use_amp = s.fp16 and device == "cuda"
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
+    step, history = load_checkpoint(ckpt, model, opt, scaler)
     model.to(device).train()
     stream = batches(len(data), s.batch_size, s.seed, start_step=step * s.grad_accum)
     done_here = 0
@@ -212,6 +223,6 @@ def train(
         if on_log and (step % 25 == 0 or step == s.max_steps):
             on_log(rec)
         if step % s.save_every == 0 or step == s.max_steps:
-            save_checkpoint(ckpt, model, opt, step, history)
-    save_checkpoint(ckpt, model, opt, step, history)
+            save_checkpoint(ckpt, model, opt, step, history, scaler)
+    save_checkpoint(ckpt, model, opt, step, history, scaler)
     return history
