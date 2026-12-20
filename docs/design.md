@@ -24,7 +24,8 @@ Fixed assumptions:
   (there are no speakers to consent); the recording tool is tested with a fake microphone.
 - Training and evaluation on Kaggle GPUs through `jobs/`. The build session cannot reach Hugging Face or the data
   hosts, so tests use tiny random Whisper configurations and synthetic audio.
-- Nothing is published from these runs; the model card and weights are prepared for the owner to upload.
+- The runs publish nothing themselves. The adapter of the Hindi-token run was published afterwards, on 2026-12-20, as
+  [kramit1116/whisper-small-magahi-lora](https://huggingface.co/kramit1116/whisper-small-magahi-lora).
 
 ## 2. The rules that shape everything
 

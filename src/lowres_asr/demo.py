@@ -7,7 +7,8 @@ The file (16 kHz, mono, 16-bit) is fed in 0.5 s chunks as if it came from a micr
 window of `--window` seconds is transcribed when it is complete and printed at once, with its
 decode time. Whisper is not a streaming model: the delay of a segment is the window length plus
 the decode time, and a word cut by a window edge can be misread. Without `--adapter` the base
-model is used. The adapter is produced by `kaggle/train` and is not in this repo."""
+model is used. The adapter is a folder from `kaggle/train`, or the Hub id
+kramit1116/whisper-small-magahi-lora."""
 
 from __future__ import annotations
 

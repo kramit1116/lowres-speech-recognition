@@ -1,8 +1,8 @@
 # Model card: Magahi LoRA adapter for Whisper-small
 
-**Status: results are real but the adapter file is not published; this card describes the run in `results/sft-r32-s0_2026-12-16/`.**
+The adapter is published as [kramit1116/whisper-small-magahi-lora](https://huggingface.co/kramit1116/whisper-small-magahi-lora). This card describes the run in `results/sft-r32-s0_2026-12-16/`.
 
-- Base: `openai/whisper-small` (MIT licence). Method: LoRA, rank 32, Hindi language token, 1,500 steps, batch 8 x 4
+- Base: `openai/whisper-small` (Apache 2.0). Method: LoRA, rank 32, Hindi language token, 1,500 steps, batch 8 x 4
   accumulation, peak learning rate 1e-3, speed and noise augmentation, seed 0, T4 GPU, 8,446 s.
 - Training data: RESPIN-S1.0 Magahi (CC BY 4.0, IISc), 39.85 h, 127 speakers, one dialect (D1).
   See `docs/data-card.md`.

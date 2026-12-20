@@ -63,12 +63,13 @@ pip install -e ".[dev]"      # add ".[ml]" for torch/peft
 make check                    # ruff, mypy, pytest
 python scripts/error_analysis.py results/sft-r32-s0_2026-12-16/hypotheses_test.json
 python -m lowres_asr.recorder.server --prompts examples/prompts.json   # consent-based recorder (example prompts, written for this repo)
-python -m lowres_asr.demo clip.wav --adapter <dir>/ckpt/adapter --language hindi --window 8   # streaming demo, CPU
+python -m lowres_asr.demo clip.wav --adapter kramit1116/whisper-small-magahi-lora --language hindi --window 8   # streaming demo, CPU
 ```
 
-The demo needs `.[ml]`, a 16 kHz mono 16-bit WAV and the adapter from the training kernel's output (the adapter is not in git and
-not published). Without `--adapter` it runs the base model. Its end-to-end path is tested on a tiny random Whisper (`tests/test_demo.py`); it was not run
-with the trained adapter in this repo.
+The demo needs `.[ml]`, a 16 kHz mono 16-bit WAV and, for the fine-tuned model, the adapter
+[kramit1116/whisper-small-magahi-lora](https://huggingface.co/kramit1116/whisper-small-magahi-lora). Without `--adapter` it runs the base model. Its end-to-end path is tested on a tiny random Whisper (`tests/test_demo.py`),
+and it was run once on a test clip with the published adapter (Kaggle, 2026-12-20). In the same check the adapter from the Hub gave exactly the saved
+text on the first 320 test utterances.
 
 ## Architecture
 
@@ -95,7 +96,7 @@ No API keys are needed for anything here.
   Test covers D1 to D4. Results do not describe conversational or noisy speech.
 - One training seed per row (no seed repeats, no augmentation ablation, no CTranslate2); differences smaller than the intervals should not be read as real.
 - The corpus has several spellings for one word, so WER mixes acoustic and spelling errors.
-- The trained adapter stays in Kaggle output (not in git), so the demo cannot be run from a fresh clone without it; latency was measured inside a Kaggle CPU kernel, on 60 utterances and on the Bengali-token adapter only.
+- Only the adapter of the Hindi-token run is published. Latency was measured inside a Kaggle CPU kernel, on 60 utterances and on the Bengali-token adapter only.
 - The streaming demo (`src/lowres_asr/demo.py`; `main` and `load_model` are tested on a saved tiny checkpoint, the `language=` option only runs on a real Whisper checkpoint) is windowed, not frame-level; its delay is the window plus decode time, and fp32 on 4 cores is slower than real time.
 - Result files record date, config and data hashes, not git commit or GPU name (Kaggle logs only); kernels from now on should record them. Dev has 5 speakers, so dev intervals are wide.
 - The consent page was checked in Chromium by hand (nothing preselected, the start button enabled only when box, age and gender are set); the record and withdraw steps were not driven by a browser test; its server and store are covered by unit and HTTP tests.
